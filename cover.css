@@ -147,3 +147,15 @@ a { color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ink { clip-path: none; }
 }
+
+/* LinkedIn in the header */
+.top__link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .08em; box-shadow: 3px 3px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.top__link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.top__link svg { width: 16px; height: 16px; fill: none; stroke: #0A66C2; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* notes pointing at the doors + doodles */
+.ink--note { color: var(--red); }
+.doodle { position: absolute; overflow: visible; }
+.doodle path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.doodle--red path { stroke: var(--red); }
+@media (max-width: 760px) { .top__link { padding: 6px 8px; font-size: 10px; } .top__mail { display: none; } }

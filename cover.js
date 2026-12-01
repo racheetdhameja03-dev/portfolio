@@ -26,7 +26,27 @@
     { t: "Finance first. AI as the tool.", u: "ink" },
     { t: "AI-assisted builder ✎" },
     { t: "Order-to-cash · QA · exceptions" },
-    { t: "Bengaluru ☀" }
+    { t: "Bengaluru ☀" },
+    { t: "Salesforce · Oracle EBS · Ironclad" },
+    { t: "Power BI dashboards ×2 (MBA)" },
+    { t: "Job Hunt OS · prototype ✎" },
+    { t: "Multi-room event platform" },
+    { t: "Financial modelling & valuation" },
+    { t: "Debating · Head of Equity" },
+    { t: "Excel task: 10–12 min → *30–45 sec*" },
+    { t: "4 checks a day, every record", u: "ink" },
+    { t: "Concept → requirements → *LIVE*" }
+  ];
+
+  /* little sketches the bots draw in the gaps (viewBox 0 0 60 40) */
+  var DOODLES = [
+    { d: "M30 3 L36 15 L50 17 L40 26 L42 39 L30 32 L18 39 L20 26 L10 17 L24 15 Z", red: true },
+    { d: "M6 36 H56 M12 36 V26 M24 36 V16 M36 36 V22 M48 36 V6 M44 10 L48 5 L52 10", red: false },
+    { d: "M8 8 h12 v12 h-12z M11 14 l3 3 l6 -8 M26 14 H54 M8 26 h12 v12 h-12z M11 32 l3 3 l6 -8 M26 32 H50", red: false },
+    { d: "M30 6 a12 12 0 0 1 7 22 v5 h-14 v-5 a12 12 0 0 1 7 -22 M25 37 h10 M30 0 v-2 M14 8 l-3 -3 M46 8 l3 -3", red: false },
+    { d: "M4 28 C 16 2, 34 46, 50 14 M42 12 L51 13 L50 22", red: true },
+    { d: "M30 10 a10 10 0 1 1 -0.1 0 M30 2 v6 M30 32 v6 M12 20 h6 M42 20 h6 M17 8 l4 4 M39 28 l4 4 M43 8 l-4 4 M21 28 l-4 4", red: false },
+    { d: "M10 22 C 10 8, 28 8, 30 18 C 32 8, 50 8, 50 22 C 50 32, 30 40, 30 40 C 30 40, 10 32, 10 22 Z", red: true }
   ];
 
   /* The writers. Android robot: Google, CC BY 3.0. The other two are original drawings. */
@@ -55,8 +75,21 @@
     measureCtx.font = "700 " + fs + "px Gaegu";
     var head = rel($(".top")), foot = rel($(".foot"));
     var pad = 14, xMin = Math.max(16, parseFloat(getComputedStyle(page).paddingLeft) || 0) + 62, xMax = W - 18;
-    var blocks = [rel($(".doors__row")), rel($(".ask"))].map(function (b) { return { l: b.l - 22, r: b.r + 22, t: b.t - 16, b: b.b + 18 }; });
+    var doorsR = rel($(".doors__row"));
+    var blocks = [doorsR, rel($(".ask"))].map(function (b) { return { l: b.l - 22, r: b.r + 22, t: b.t - 16, b: b.b + 18 }; });
     var R = rnd(W * 7 + 13);
+    // handwritten notes pointing at each door (written first, in red)
+    var notes = [];
+    (function () {
+      var mid = doorsR.t + (doorsR.b - doorsR.t) * 0.42;
+      var k = Math.round((mid + 6 - 14) / row), base = 14 + k * row - 1 - 5;
+      var tl = "in a hurry? →", tr = "← nerd mode";
+      var wl = measureCtx.measureText(tl).width + 6, wr = measureCtx.measureText(tr).width + 6;
+      var xl = doorsR.l - 30 - wl, xr = doorsR.r + 30;
+      if (xl >= xMin) notes.push({ line: { t: tl }, x: xl, y: base, w: wl, fs: fs, rot: -4, note: true });
+      if (xr + wr <= xMax) notes.push({ line: { t: tr }, x: xr, y: base + row, w: wr, fs: fs, rot: 3, note: true });
+      notes.forEach(function (n) { blocks.push({ l: n.x - 20, r: n.x + n.w + 20, t: n.y - fs - 6, b: n.y + 10 }); });
+    })();
     // free intervals on every ruled line between header and footer
     var rows = [];
     for (var k = 1; ; k++) {
@@ -128,9 +161,29 @@
         }
       }
     });
+    // doodles fill some of the remaining gaps
+    var dw = Math.round(fs * 2.4), dh = Math.round(dw * 0.66);
+    DOODLES.forEach(function (dd) {
+      var list = spots();
+      for (var s = 0; s < list.length; s++) {
+        var sp = list[s];
+        if (sp.b - sp.a < dw + pad) continue;
+        var x = sp.a + R() * (sp.b - sp.a - dw);
+        take(sp.r, x, x + dw);
+        placed.push({ doodle: dd, line: { t: "" }, x: x, y: rows[sp.r].y, w: dw, h: dh, fs: fs, rot: (R() - 0.5) * 16 });
+        return;
+      }
+    });
+    placed = notes.concat(placed);
     placed.forEach(function (p) {
       var el = document.createElement("span");
-      el.className = "ink";
+      el.className = "ink" + (p.note ? " ink--note" : "");
+      if (p.doodle) {
+        el.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + (p.y - p.h + 4).toFixed(1) + "px;width:" + p.w + "px;height:" + p.h + "px;transform:rotate(" + p.rot.toFixed(1) + "deg)";
+        el.innerHTML = '<svg class="doodle' + (p.doodle.red ? " doodle--red" : "") + '" viewBox="0 0 60 40" width="' + p.w + '" height="' + p.h + '"><path d="' + p.doodle.d + '"/></svg>';
+        canvas.appendChild(el); p.el = el; p.line = { t: "doodle" };
+        return;
+      }
       el.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + (p.y - p.fs * 0.82).toFixed(1) + "px;--fs:" + p.fs.toFixed(1) + "px;transform:rotate(" + p.rot.toFixed(2) + "deg)";
       el.innerHTML = html(p.line.t);
       if (p.line.u) el.insertAdjacentHTML("beforeend", '<svg class="ink__u ink__u--' + p.line.u + '" viewBox="0 0 200 10" preserveAspectRatio="none"><path d="M2 6 Q 25 1 50 6 T 100 6 T 150 6 T 198 5"/></svg>');

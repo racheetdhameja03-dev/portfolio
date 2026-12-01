@@ -321,8 +321,10 @@
     } catch (e) { /* optional */ }
   }
   function fScene(i) {
+    i = clamp(i, 0, scenes.length - 1);
     if (i === fCur) return;
-    scenes.forEach(function (s) { s.classList.remove("on"); });
+    // crossfade: the outgoing scene fades while the new one plays in
+    scenes.forEach(function (s, k) { s.classList.toggle("out", k === fCur && fCur !== -1); s.classList.remove("on"); });
     void scenes[i].offsetWidth;
     scenes[i].classList.add("on"); fCur = i;
     $("#fChapNo").textContent = pad(i + 1); $("#fChapName").textContent = scenes[i].getAttribute("data-name");
@@ -330,7 +332,7 @@
   }
   function fmt(s) { return pad(Math.floor(s / 60)) + ":" + pad(Math.floor(s % 60)); }
   function fPaint() {
-    var i = Math.min(scenes.length - 1, Math.floor(fT / CH));
+    var i = clamp(Math.floor(fT / CH), 0, scenes.length - 1);
     fScene(i);
     fFill.style.width = (fT / TOTAL * 100) + "%";
     fTc.textContent = fmt(fT) + " / " + fmt(TOTAL);
@@ -342,7 +344,9 @@
   }
   function fLoop(now) {
     if (!fPlaying) return;
-    fT += (now - fLast) / 1000; fLast = now;
+    // rAF timestamps can be slightly older than performance.now(): never let time run backwards,
+    // and cap big gaps (a hidden tab) so the film doesn't jump chapters
+    fT = Math.max(0, fT + clamp((now - fLast) / 1000, 0, 0.1)); fLast = Math.max(fLast, now);
     if (fT >= TOTAL) { fT = TOTAL - 0.001; fPaint(); fSetPlay(false); fPlay.textContent = "↺"; fPlay.setAttribute("aria-label", "Replay"); return; }
     fPaint(); requestAnimationFrame(fLoop);
   }
@@ -353,11 +357,16 @@
   }
   function fSeek(t) { fT = clamp(t, 0, TOTAL - 0.001); fCur = -1; fPaint(); }
   function openFilm(e) {
-    fOpener = e && e.currentTarget; film.hidden = false; document.body.classList.add("is-locked");
-    fSeek(0); fSetPlay(true); $("#filmClose").focus();
+    fOpener = e && e.currentTarget; film.hidden = false; document.body.classList.add("is-locked", "film-open");
+    // decode the film's images first so no chapter flashes in half-loaded
+    var imgs = $$("img", film).map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); });
+    fSeek(0); fFill.style.width = "0%";
+    Promise.all(imgs).then(function () { if (!film.hidden) { fCur = -1; fSeek(0); fSetPlay(true); } });
+    $("#filmClose").focus();
   }
   function closeFilm() {
-    fSetPlay(false); film.hidden = true; scenes.forEach(function (s) { s.classList.remove("on"); }); fCur = -1;
+    fSetPlay(false); film.hidden = true; scenes.forEach(function (s) { s.classList.remove("on", "out"); }); fCur = -1;
+    document.body.classList.remove("film-open");
     if (!nav.classList.contains("is-open")) document.body.classList.remove("is-locked");
     if (fOpener) fOpener.focus();
   }
@@ -476,6 +485,56 @@
     });
     if (reduce) $$(".flow", svg).forEach(function (f) { f.style.display = "none"; });
   });
+
+  /* ---------- project cube (Belen-Jones-style index) ---------- */
+  (function () {
+    var wrap = $("#wcube"); if (!wrap) return;
+    var projs = $$(".proj");
+    var data = projs.map(function (a, i) {
+      var title = $(".proj__title", a).innerHTML.replace(/<br\s*\/?>/gi, " ");
+      var dds = $$(".meta dd", a);
+      return { id: a.id, no: pad(i + 1), title: title, type: dds[0] ? dds[0].textContent : "", role: dds[1] ? dds[1].textContent : "", tag: $(".meta .tag", a) ? $(".meta .tag", a).outerHTML : "", svg: $(".fig__svg", a) };
+    });
+    var N = data.length;
+    var names = $("#wcubeNames");
+    names.innerHTML = data.map(function (d) { return "<li>" + d.title + "</li>"; }).join("");
+    var nameEls = $$("li", names), faces = $$(".cface", wrap), cube = $("#cube3"), cur = -1;
+    function fill(i) {
+      if (i < 0 || i >= N) return;
+      var f = faces[i % 4];
+      if (f.getAttribute("data-i") === String(i)) return;
+      var d = data[i];
+      f.setAttribute("data-i", i);
+      f.innerHTML = '<div class="cface__top"><span>FIG. ' + d.no + " — " + d.title + '</span><span>' + d.no + ' / ' + pad(N) + '</span></div>' +
+        '<div class="cface__fig"></div>' +
+        '<div class="cface__meta"><h3>' + d.title + '</h3><p>' + d.type + '</p><p class="cface__role">' + d.role + '</p></div>' +
+        '<div class="cface__foot">' + d.tag + '<a href="#' + d.id + '" tabindex="-1">Full case ↓</a></div>';
+      if (d.svg) { var c = d.svg.cloneNode(true); c.removeAttribute("aria-label"); c.setAttribute("aria-hidden", "true"); $(".cface__fig", f).appendChild(c); }
+    }
+    function step(i) {
+      if (i === cur) return; cur = i;
+      fill(i - 1); fill(i); fill(i + 1);
+      nameEls.forEach(function (n, k) { n.classList.toggle("is-on", k === i); n.classList.toggle("is-done", k < i); });
+      $("#wcubeNo").textContent = pad(i + 1);
+    }
+    function paintCube() {
+      var vh = window.innerHeight, range = wrap.offsetHeight - vh;
+      var p = range > 0 ? clamp(-wrap.getBoundingClientRect().top / range, 0, 1) : 0;
+      var pos = p * (N - 1), base = Math.floor(pos), frac = pos - base;
+      var turn = ease(clamp((frac - 0.5) / 0.5, 0, 1));
+      if (base >= N - 1) { base = N - 1; turn = 0; }
+      cube.style.transform = "rotateX(" + ((base + turn) * 90).toFixed(2) + "deg)";
+      step(turn > 0.5 ? base + 1 : base);
+      var h = nameEls[0] ? nameEls[0].offsetHeight : 90;
+      names.style.transform = "translateY(" + (-(base + turn) * h - h / 2).toFixed(1) + "px)";
+    }
+    // a click on a face's link should still work even though the stage is decorative
+    wrap.addEventListener("click", function (e) { var a = e.target.closest("a[href^='#']"); if (a) { e.preventDefault(); var t = $(a.getAttribute("href")); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } });
+    if (reduce) { wrap.hidden = true; return; }
+    window.addEventListener("scroll", function () { requestAnimationFrame(paintCube); }, { passive: true });
+    window.addEventListener("resize", paintCube);
+    paintCube();
+  })();
 
   /* ---------- entrance (content never fully hidden) ---------- */
   if (!reduce && "IntersectionObserver" in window) {

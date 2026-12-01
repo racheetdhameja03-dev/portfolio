@@ -39,6 +39,27 @@
     }, { rootMargin: "-50% 0px -49% 0px" });
     ["intro", "problem", "built", "contact"].forEach(function (id) { co.observe(document.getElementById(id)); });
   }
+  /* ring of screens (Grilled Pixels style): abstract illustrations of the workflows, spinning with scroll */
+  var ring = $("#ring");
+  if (ring) {
+    var SCREENS = ["Exception report", "Morning worklist", "QA checks · 4×/day", "Knowledge search", "Routing rules", "ERP exceptions", "Contract review", "AI training", "Data extraction", "Excel bot"];
+    var R = 285, step = 360 / SCREENS.length;
+    ring.innerHTML = SCREENS.map(function (t, i) {
+      var rows = "";
+      for (var k = 0; k < 5; k++) rows += '<span class="' + (k === (i * 3) % 5 ? "f" : k === (i + 2) % 5 ? "ok" : "") + '" style="width:' + (55 + ((i * 7 + k * 13) % 45)) + '%"></span>';
+      var chart = "";
+      if (i % 2) for (var c = 0; c < 6; c++) chart += '<b style="height:' + (25 + ((i * 11 + c * 17) % 70)) + '%"></b>';
+      return '<div class="scr" style="transform:rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)"><div class="scr__bar"><span>' + esc(t.toUpperCase()) + '</span><i></i></div>' +
+        (chart ? '<div class="scr__chart">' + chart + '</div>' : '<div class="scr__rows">' + rows + '</div>') + '</div>';
+    }).join("");
+    var spin = 0, lastT = performance.now();
+    (function turn(now) {
+      if (!reduce) spin += Math.min(0.05, (now - lastT) / 1000) * 9; lastT = now;
+      ring.style.transform = "rotateX(-12deg) rotateY(" + (-(spin + window.scrollY * 0.12)).toFixed(2) + "deg)";
+      if (!reduce) requestAnimationFrame(turn);
+    })(lastT);
+  }
+
   if (reduce) return;
 
   /* names list (outlined, Belen Jones style) */

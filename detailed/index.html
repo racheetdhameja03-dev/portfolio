@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,6 +126,18 @@
       <li><a href="#p1">01 Checks bot</a></li><li><a href="#p2">02 Error-flagging agent</a></li><li><a href="#p3">03 Knowledge agent</a></li>
       <li><a href="#p4">04 Smart routing</a></li><li><a href="#p5">05 Exception diagnosis</a></li><li><a href="#p6">06 Review workflow</a></li>
     </ol>
+  </div>
+
+  <!-- The cube: an outlined index of the six projects; each scroll turns the cube to the next one.
+       Faces are built by main.js from the project articles below, so there is one source of truth. -->
+  <div class="wcube" id="wcube" aria-hidden="true">
+    <div class="wcube__pin">
+      <ol class="wcube__names" id="wcubeNames"></ol>
+      <div class="wcube__stage">
+        <div class="cube3" id="cube3"><div class="cface" data-f="0"></div><div class="cface" data-f="1"></div><div class="cface" data-f="2"></div><div class="cface" data-f="3"></div></div>
+        <p class="wcube__note">Scroll to turn the cube · <b id="wcubeNo">01</b> / 06 · full case studies below</p>
+      </div>
+    </div>
   </div>
 
   <article class="proj" id="p1" aria-labelledby="p1t">
@@ -556,6 +568,6 @@
   </div>
 </div>
 
-<script src="main.js?v=9" defer></script>
+<script src="main.js?v=13" defer></script>
 </body>
 </html>
