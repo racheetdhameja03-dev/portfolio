@@ -177,3 +177,4 @@ h1, h2, h3, p { margin: 0; }
   .face--pixel .f__pix { font-size: clamp(18px, 5.4vw, 26px); }
   .face--contact .f__mail { font-size: 11px; }
 }
+.sr-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }

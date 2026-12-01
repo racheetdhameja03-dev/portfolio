@@ -519,7 +519,7 @@
       var d = data[i], wp = $("#wpanel");
       wp.innerHTML = '<p class="wp__k"><b>' + d.no + ' / ' + pad(N) + '</b> Selected work ' + d.tag + '</p><h3 class="wp__t">' + d.title + '</h3>' +
         '<p class="wp__meta">' + d.type + '<br><span>' + d.role + '</span></p><p class="wp__x">' + d.desc + '</p>' +
-        '<a class="wp__go" href="#' + d.id + '">Read the full case <span aria-hidden="true">↓</span></a>';
+        '<a class="wp__go" href="#' + d.id + '" tabindex="-1">Read the full case <span aria-hidden="true">↓</span></a>';
       wp.classList.remove("is-swap"); void wp.offsetWidth; wp.classList.add("is-swap");
     }
     function paintCube() {
@@ -675,4 +675,51 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
   });
+
+  /* ---------- automation impact (ROI) calculator: hypothetical, visitor's own inputs ---------- */
+  (function () {
+    var form = $("#roiForm"); if (!form) return;
+    var ids = ["rPeople", "rRuns", "rNow", "rAuto", "rRate", "rBuild", "rKeep"];
+    var HOURS_PER_FTE = 1920;
+    // keep each slider and its number box in step
+    ids.forEach(function (id) {
+      var num = $("#" + id), rng = $("#" + id + "R");
+      if (!rng) return;
+      rng.addEventListener("input", function () { num.value = rng.value; calc(); });
+      num.addEventListener("input", function () { var v = parseFloat(num.value); if (!isNaN(v)) rng.value = Math.min(v, +rng.max); calc(); });
+    });
+    $("#rCur").addEventListener("change", calc);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    function v(id) { var x = parseFloat($("#" + id).value); return isNaN(x) || x < 0 ? 0 : x; }
+    function num(n, d) { return n.toLocaleString(cur() === "₹" ? "en-IN" : "en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
+    function cur() { return $("#rCur").value; }
+    function money(n) {
+      var neg = n < 0, a = Math.abs(n), s;
+      if (cur() === "₹" && a >= 1e7) s = (a / 1e7).toFixed(2) + " Cr";
+      else if (cur() === "₹" && a >= 1e5) s = (a / 1e5).toFixed(2) + " L";
+      else if (cur() !== "₹" && a >= 1e6) s = (a / 1e6).toFixed(2) + "M";
+      else s = num(Math.round(a));
+      return (neg ? "−" : "") + cur() + s;
+    }
+    function set(id, text, neg) { var el = $("#" + id); el.textContent = text; el.classList.toggle("is-neg", !!neg); }
+    function calc() {
+      var people = v("rPeople"), runs = v("rRuns"), now = v("rNow"), auto = v("rAuto"), rate = v("rRate"), build = v("rBuild"), keep = v("rKeep");
+      var savedMin = Math.max(0, now - auto);
+      var hMonth = people * runs * savedMin / 60, hYear = hMonth * 12;
+      var value = hYear * rate, keepYear = keep * 12;
+      var net = value - keepYear;
+      var monthlyNet = value / 12 - keep;
+      var firstYear = value - keepYear - build, invest = build + keepYear;
+      set("oMonth", num(hMonth, hMonth < 100 ? 1 : 0) + " h");
+      set("oYear", num(hYear) + " h");
+      set("oFte", num(hYear / HOURS_PER_FTE, 2));
+      set("oValue", money(value));
+      set("oNet", money(net), net < 0);
+      if (build === 0) set("oPay", monthlyNet > 0 ? "Immediate" : "No payback", monthlyNet <= 0);
+      else if (monthlyNet <= 0) set("oPay", "No payback", true);
+      else { var m = build / monthlyNet; set("oPay", m < 1 ? "< 1 month" : num(m, 1) + " months", m > 36); }
+      set("oRoi", invest > 0 ? num(firstYear / invest * 100) + "%" : "—", firstYear < 0);
+    }
+    calc();
+  })();
 })();

@@ -85,7 +85,7 @@
 
   function faceHTML(i) {
     var s = STEPS[i], top = '<div class="f__top"><span>' + (s.face === "typed" ? "✎ written by <b>" + WRITERS[i % 3] + "</b>" : esc(s.k)) + "</span><span>" + pad(i + 1) + " / " + pad(N) + "</span></div>";
-    if (s.face === "photo") return top + '<img src="../assets/racheet-polo.png" alt=""><div class="f__name">RACHEET<br>DHAMEJA<i class="sq"></i></div>';
+    if (s.face === "photo") return top + '<img src="../assets/racheet-polo.webp" alt=""><div class="f__name">RACHEET<br>DHAMEJA<i class="sq"></i></div>';
     if (s.face === "pixel") return top + '<div class="f__mid"><div class="f__pix">Repetition<br>problem.</div><div class="f__icons"><span>✓</span><span>%</span><span>⇄</span><span>?</span><span>!</span></div></div><div class="f__bot"><span class="f__stat">5 time sinks</span></div>';
     if (s.face === "image") return '<img src="../assets/award-stage.jpg" alt="">' + top.replace('class="f__top"', 'class="f__top" style="position:absolute;top:clamp(16px,2vw,28px);left:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px)"') +
       '<div class="f__over"><div class="f__big">Tr[AI]lblazer<br>of the year<i class="sq"></i></div><div class="f__bot"><span class="f__stat">2026</span><span class="tag tag--doc">Documented</span></div></div>';
