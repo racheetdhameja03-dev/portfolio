@@ -4,557 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Racheet Dhameja</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Racheet Dhameja: AI and business process automation, grounded in finance operations. Searching for business problems that can be solved with automation.">
+<meta name="description" content="Racheet Dhameja: AI and business process automation, grounded in finance operations. Pick the 1-minute version or the full story.">
 <meta property="og:title" content="Racheet Dhameja · AI & Business Process Automation">
 <meta property="og:description" content="Searching for business problems that can be solved with automation.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0A0A12">
+<meta name="theme-color" content="#FBFAF6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0A12'/%3E%3Ctext x='9' y='43' font-family='Arial' font-weight='900' font-size='28' fill='%23ECECF2'%3ERD%3C/text%3E%3Crect x='50' y='37' width='7' height='7' fill='%23E8323F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="cover.css?v=2">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<main class="page" id="page">
+  <header class="top">
+    <span class="mark">RD<i class="sq"></i></span>
+    <span class="top__name">Racheet Dhameja · AI &amp; business process automation</span>
+    <a class="top__mail" href="mailto:racheetdhameja03@gmail.com">racheetdhameja03@gmail.com</a>
+  </header>
 
-<!-- ============ INTRO (plays once per visit; skippable; off for reduced motion) ============ -->
-<div class="intro" id="intro" role="dialog" aria-label="Intro animation" hidden>
-  <div class="intro__grid" aria-hidden="true"></div>
-  <div class="intro__col" aria-hidden="true"></div>
-  <div class="intro__hud intro__hud--tl" aria-hidden="true">RD—2026 / PORTFOLIO V2.0</div>
-  <div class="intro__hud intro__hud--tr" aria-hidden="true"><span id="inNo">01</span> / 07 — <span id="inLbl">HELLO</span></div>
-  <div class="intro__btns">
-    <button class="hbtn" id="soundBtn" type="button" aria-pressed="false"><span class="hbtn__ico" aria-hidden="true"><i></i><i></i><i></i></span><span data-roll>Sound off</span></button>
-    <button class="hbtn" id="skipBtn" type="button"><span data-roll>Skip intro</span> <span aria-hidden="true">→</span></button>
-  </div>
-  <div class="intro__stage" aria-hidden="true">
-    <span class="intro__spec">Text / Word — Archivo Black 900</span>
-    <span class="intro__word" id="inWord">HELLO</span><i class="sq"></i>
-    <span class="intro__dim" id="inDim">0 × 0</span>
-  </div>
-  <div class="intro__hud intro__hud--bl" aria-hidden="true"><span id="inTc">00:00:00:00</span></div>
-  <div class="intro__hud intro__hud--br" aria-hidden="true">FPS 24 · 1.00×</div>
-  <div class="stairs stairs--intro" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
+  <!-- The notebook page the bots write on. Lines are placed around the two doors by cover.js. -->
+  <div class="canvas" id="canvas" aria-hidden="true"></div>
 
-<!-- ============ FIXED HUD ============ -->
-<div class="hud" aria-hidden="true">
-  <div class="hud__rail hud__rail--l"></div>
-  <div class="hud__rail hud__rail--r"></div>
-  <div class="hud__bl"><span id="hudTc">00:00:00:00</span><span class="hud__sec"><span id="hudNo">01</span> / 09 — <span id="hudName">HELLO</span></span></div>
-  <div class="hud__prog"><i id="hudProg"></i></div>
-  <div class="hud__br"><span>BLR 12.97N 77.59E</span><span>SCR <span id="hudScr">00.0</span>%</span><span id="hudXY">X 0000 Y 0000</span></div>
-</div>
-<div class="cur" id="cur" aria-hidden="true"><i class="cur__h"></i><i class="cur__v"></i><span class="cur__lbl" id="curLbl"></span></div>
+  <section class="doors" aria-labelledby="ask">
+    <h1 class="ask" id="ask">How much time do you have?</h1>
+    <div class="doors__row">
 
-<!-- ============ HEADER ============ -->
-<header class="top" id="top">
-  <a class="mark" href="#main" aria-label="Racheet Dhameja, back to top">RD<i class="sq"></i></a>
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="#work"><span data-roll>Work</span></a>
-    <a href="#services"><span data-roll>Services</span></a>
-    <a href="#demo"><span data-roll>Demo</span></a>
-    <a href="#about"><span data-roll>About</span></a>
-    <a href="#contact"><span data-roll>Contact</span></a>
-    <button class="nav__film" type="button" data-film><span aria-hidden="true">▶</span> <span data-roll>Film</span></button>
-  </nav>
-  <a class="top__cta" href="mailto:racheetdhameja03@gmail.com"><span data-roll>Email me</span> ↗</a>
-  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
-</header>
+      <a class="door door--short" id="doorShort" href="short/" aria-label="I've got a minute: open the 1-minute portfolio">
+        <svg class="bot bot--watch" viewBox="0 0 300 300" aria-hidden="true">
+          <g class="w-legs">
+            <path d="M128 248 v30 h-14" /><path class="w-tap" d="M172 248 v30 h14" />
+          </g>
+          <rect class="ink-fill" x="96" y="150" width="108" height="100" rx="24" />
+          <path d="M120 190 h60 M120 206 h40" class="thin" />
+          <path class="w-arm-r" d="M204 172 q26 18 30 46" />
+          <g class="w-arm">
+            <path d="M96 172 q-34 10 -40 -14 l10 -26" />
+            <circle class="w-watch" cx="68" cy="124" r="17" />
+            <g class="w-hands"><path d="M68 124 v-10 M68 124 h7" class="thin" /></g>
+          </g>
+          <g class="w-head">
+            <path d="M150 62 v-20" /><circle class="red" cx="150" cy="36" r="7" />
+            <rect class="ink-fill" x="88" y="62" width="124" height="90" rx="30" />
+            <g class="w-eyes"><ellipse cx="124" cy="104" rx="7" ry="9" class="dot" /><ellipse cx="176" cy="104" rx="7" ry="9" class="dot" /></g>
+            <path d="M136 130 q14 -6 28 0" class="thin" />
+            <path d="M112 86 l18 6 M188 86 l-18 6" class="thin" />
+          </g>
+          <path class="w-sweat" d="M218 78 q6 10 0 14 q-6 -4 0 -14z" />
+        </svg>
+        <span class="door__label"><b>I've got a minute</b><span>Short · the 1-minute version →</span></span>
+      </a>
 
-<main id="main">
+      <a class="door door--long" id="doorLong" href="detailed/" aria-label="Show me everything: open the detailed portfolio">
+        <svg class="bot bot--nerd" viewBox="0 0 300 300" aria-hidden="true">
+          <path d="M128 248 v30 h-14 M172 248 v30 h14" />
+          <rect class="ink-fill" x="96" y="150" width="108" height="100" rx="24" />
+          <g class="n-head">
+            <path d="M150 62 v-18" /><path class="bulb" d="M141 34 a9 9 0 1 1 18 0 q0 6 -5 9 h-8 q-5 -3 -5 -9z" />
+            <rect class="ink-fill" x="88" y="62" width="124" height="90" rx="30" />
+            <circle cx="126" cy="106" r="16" class="glass" /><circle cx="174" cy="106" r="16" class="glass" /><path d="M142 106 h16" class="thin" />
+            <g class="n-eyes"><circle cx="128" cy="112" r="4.5" class="dot" /><circle cx="176" cy="112" r="4.5" class="dot" /></g>
+            <path d="M140 136 h20" class="thin" />
+          </g>
+          <g class="n-book">
+            <path class="page" d="M150 176 q-30 -12 -64 -4 v62 q34 -8 64 4z" />
+            <path class="page" d="M150 176 q30 -12 64 -4 v62 q-34 -8 -64 4z" />
+            <path d="M98 186 h38 M98 198 h34 M98 210 h38 M164 186 h38 M168 198 h34 M164 210 h30" class="thin lines" />
+            <path class="n-flip page" d="M150 176 q30 -12 64 -4 v62 q-34 -8 -64 4z" />
+          </g>
+          <path d="M96 184 q-12 10 -8 30 M204 184 q12 10 8 30" />
+        </svg>
+        <span class="door__label"><b>Show me everything</b><span>Detailed · the full story →</span></span>
+      </a>
+    </div>
+  </section>
 
-<!-- ============ 01 HERO ============ -->
-<div class="pin" id="heroPin">
-<section class="hero" data-hud="HELLO" aria-labelledby="heroName">
-  <div class="hero__bg" id="heroBg" aria-hidden="true"></div>
-  <ul class="hero__tags" aria-label="What I do">
-    <li class="is-sel">/ Process automation</li><li>/ AI agents</li><li>/ Finance operations</li>
+  <!-- the three writers (drawn in cover.js); the Android robot is Google's, used under CC BY 3.0 -->
+  <div class="writers" id="writers" aria-hidden="true"></div>
+
+  <ul class="sr" aria-label="Highlights">
+    <li>Tr[AI]lblazer of the Year, Cvent India Companywide 2026</li>
+    <li>Post-implementation checks bot live since 27 May 2026 (concept and requirements; built with the technical team)</li>
+    <li>QA coverage of eligible records 5% to 100% (reported)</li>
+    <li>About 150 people trained or supported on enterprise AI (estimate)</li>
+    <li>MBA candidate, NMIMS Bengaluru. BBA, CGPA 8.89 of 10</li>
   </ul>
 
-  <figure class="hero__fig" id="heroFig" aria-hidden="true">
-    <img class="hero__sil" src="assets/racheet-polo.png" width="580" height="876" alt="">
-    <img class="hero__photo" id="heroPhoto" src="assets/racheet-polo.png" width="580" height="876" alt="">
-    <span class="hero__figtag" id="heroFigTag">FIG. 00 — Racheet Dhameja</span>
-  </figure>
-
-  <div class="hero__copy">
-    <span class="hero__spec" aria-hidden="true">Text / Name — Archivo Black 900</span>
-    <h1 class="hero__name" id="heroName"><span class="hero__im">I'M<i class="sq"></i></span><span class="hero__ln">RACHEET</span><span class="hero__ln">DHAMEJA</span></h1>
-    <span class="dimtag" data-dim="#heroName" aria-hidden="true">0 × 0</span>
-  </div>
-
-  <div class="hero__foot">
-    <p class="hero__lede">Searching for business problems that can be solved with automation. Finance operator's eye, AI builder's speed.</p>
-    <div class="hero__btns">
-      <a class="btn btn--accent" href="#work"><span data-roll>See the work</span> <span aria-hidden="true">↓</span></a>
-      <button class="btn btn--line btn--glass" type="button" data-film><span aria-hidden="true">▶</span> <span data-roll>Watch the film</span></button>
-    </div>
-  </div>
-  <div class="hero__scroll" id="heroScroll" aria-hidden="true"><span>Scroll</span><i></i></div>
-  <div class="hero__rise" id="heroRise" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</section>
-</div>
-
-<!-- ============ 02 PROOF ============ -->
-<section class="proof" data-hud="RESULTS" aria-labelledby="proofTitle">
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">02</span><span class="shead__lbl">Results, labelled</span></div>
-    <h2 class="sr" id="proofTitle">Results</h2>
-    <ol class="stats">
-      <li class="stat"><span class="tag tag--doc">Documented</span><b class="stat__fig">LIVE</b><p>Post-implementation checks bot in production since <strong>27 May 2026</strong>. I originated the concept and requirements; the technical team built the RPA.</p></li>
-      <li class="stat"><span class="tag tag--rep">Reported</span><b class="stat__fig">5→100<small>%</small></b><p>QA coverage of eligible records, from sampled checks to every record. Coverage is what gets checked, not accuracy.</p></li>
-      <li class="stat"><span class="tag tag--rep">Reported</span><b class="stat__fig">&lt;1<small>min</small></b><p>Daily-checks review time, down from 15–20 minutes, after the AI agent I built began flagging discrepancies.</p></li>
-      <li class="stat"><span class="tag tag--est">Estimate</span><b class="stat__fig">~150</b><p>Professionals I trained or supported on enterprise AI across finance teams, including international colleagues.</p></li>
-    </ol>
-    <p class="legend"><b>Documented</b> = a launch note or written acknowledgement exists (kept private). <b>Reported</b> = my own measurement, not an audit.</p>
-  </div>
-</section>
-
-<!-- ============ 03 SELECTED WORK ============ -->
-<section class="work" id="work" data-hud="WORK" aria-labelledby="workTitle">
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">03</span><span class="shead__lbl">Selected work · Cvent · 2024–2026</span></div>
-    <h2 class="mega" id="workTitle">SELECTED<br>WORK<i class="sq"></i></h2>
-    <div class="work__intro">
-      <p>Enterprise automation inside finance operations, from my time as a Contracts Management – Finance Associate. Open any of them for the full story.</p>
-      <p class="note">Abstracted on purpose: no internal rules, data, prompts or screens appear here.</p>
-    </div>
-    <ol class="work__index">
-      <li><a href="#p1">01 Checks bot</a></li><li><a href="#p2">02 Error-flagging agent</a></li><li><a href="#p3">03 Knowledge agent</a></li>
-      <li><a href="#p4">04 Smart routing</a></li><li><a href="#p5">05 Exception diagnosis</a></li><li><a href="#p6">06 Review workflow</a></li>
-    </ol>
-  </div>
-
-  <article class="proj" id="p1" aria-labelledby="p1t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">01 / 06</span>
-        <h3 class="proj__title" id="p1t">CHECKS<br>BOT</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>Scheduled RPA · quality control</dd>
-          <dt>Role</dt><dd>Concept, business requirements, deployment collaboration</dd>
-          <dt>Status</dt><dd><span class="tag tag--doc">Documented · live 27 May 2026</span></dd>
-        </dl>
-        <p class="proj__desc">Quality checks on implemented contracts were manual and sample-based. I turned my knowledge of where errors happen into the automation concept and requirements; the technical team built the RPA. It now checks every eligible record on a schedule and sends one consolidated exception report. Reported coverage went from about 5% to 100%.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p><b>Problem.</b> Sampled manual checks let discrepancies slip through, and review effort grew with volume.</p>
-            <p><b>Outcome.</b> Went live with written acknowledgement from senior management. Runs four times a day. Coverage measures what gets checked, not whether every check is right.</p>
-            <p><b>Also applies to.</b> Data audits, billing checks, reporting reconciliation, batch rule validation.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="Enterprise report data|Scheduled run · 4×/day|Rule checks · every record|!Consolidated exception report|Team review" data-title="Post-implementation checks">
-        <figcaption><span>FIG. 01 — Checks bot</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Flow: enterprise report data, scheduled run four times a day, rule checks on every record, consolidated exception report, team review"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <article class="proj" id="p2" aria-labelledby="p2t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">02 / 06</span>
-        <h3 class="proj__title" id="p2t">ERROR<br>FLAGGING</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>AI agent · daily checks</dd>
-          <dt>Role</dt><dd>Designed and created the agent</dd>
-          <dt>Status</dt><dd><span class="tag tag--rep">Reported · in agent inventory</span></dd>
-        </dl>
-        <p class="proj__desc">Implemented contracts needed repeated discrepancy review every day. I built an AI agent that applies standard checks and flags exceptions for a person to confirm. Reported review time fell from 15–20 minutes to under one.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p>An earlier step on the same QA journey as the checks bot; the two results are never added together. Related preventive work: an agent that flags contracts needing exclusion before they move downstream to the ERP (reported).</p>
-            <p><b>Also applies to.</b> Financial controls, data quality, document validation.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="Implemented record|Validation criteria|!Flagged exceptions|Employee / QA review" data-title="Daily checks agent">
-        <figcaption><span>FIG. 02 — Error-flagging agent</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Flow: implemented record, validation criteria, flagged exceptions, employee or QA review"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <article class="proj" id="p3" aria-labelledby="p3t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">03 / 06</span>
-        <h3 class="proj__title" id="p3t">KNOWLEDGE<br>AGENT</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>Enterprise AI workflow · Glean</dd>
-          <dt>Role</dt><dd>Designed and created the workflow</dd>
-          <dt>Status</dt><dd><span class="tag tag--rep">In agent inventory</span></dd>
-        </dl>
-        <p class="proj__desc">Answers were buried in years of team conversations. I built a workflow that finds relevant past answers, summarises them and asks a follow-up question when context is thin. Glean provides the search; I designed the workflow.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p><b>Outcome.</b> Less manual searching, more consistent answers, easier onboarding.</p>
-            <p><b>Also applies to.</b> SOP search, helpdesk triage, employee support.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="Employee question|Enterprise search|Context summary|?Answer or clarifying question" data-title="Knowledge retrieval">
-        <figcaption><span>FIG. 03 — Knowledge agent</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Flow: employee question, enterprise search, context summary, answer or clarifying question"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <article class="proj" id="p4" aria-labelledby="p4t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">04 / 06</span>
-        <h3 class="proj__title" id="p4t">SMART<br>ROUTING</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>Work allocation · morning worklists</dd>
-          <dt>Role</dt><dd>Designed the routing and the worklist workflow</dd>
-          <dt>Status</dt><dd><span class="tag tag--rep">In agent inventory</span></dd>
-        </dl>
-        <p class="proj__desc">Specialist work had to reach specific people, the rest had to be spread by capacity, and every morning someone split incoming contracts by hand. I designed routing that weighs availability, workload and specialisation, and extended it into structured Excel assignment lists each morning.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p>Related: a rule-based task redistribution report that moves outstanding tasks from people who have left to active, eligible colleagues (in usage inventory).</p>
-            <p><b>Also applies to.</b> Service desks, claims queues, onboarding, dispatch.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="Incoming work|Specialist routing|Capacity-based distribution|Morning worklist" data-title="Availability-aware routing">
-        <figcaption><span>FIG. 04 — Smart routing</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Flow: incoming work, specialist routing, capacity-based distribution, morning worklist"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <article class="proj" id="p5" aria-labelledby="p5t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">05 / 06</span>
-        <h3 class="proj__title" id="p5t">EXCEPTION<br>DIAGNOSIS</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>AI agent · ERP order exceptions</dd>
-          <dt>Role</dt><dd>Conceived the agent</dd>
-          <dt>Status</dt><dd><span class="tag tag--rep">Reported</span></dd>
-        </dl>
-        <p class="proj__desc">When an order failed to transfer to the ERP, finding out why meant trial and error against many rules. I conceived an agent that identifies why an order is blocked and recommends the fix. People still make the correction.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p><b>Outcome.</b> Less trial and error, more consistent diagnosis.</p>
-            <p><b>Also applies to.</b> Invoice rejections, accounts receivable, procurement.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="!Blocked order|Diagnosis against rules|Recommended action|Human resolution" data-title="ERP exception diagnosis">
-        <figcaption><span>FIG. 05 — Exception diagnosis</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Flow: blocked order, diagnosis against rules, recommended action, human resolution"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <article class="proj" id="p6" aria-labelledby="p6t">
-    <div class="wrap proj__grid">
-      <div class="proj__copy">
-        <span class="proj__no">06 / 06</span>
-        <h3 class="proj__title" id="p6t">REVIEW<br>WORKFLOW</h3>
-        <dl class="meta">
-          <dt>Type</dt><dd>Process redesign · Ironclad</dd>
-          <dt>Role</dt><dd>Identified, championed and rolled out</dd>
-          <dt>Status</dt><dd><span class="tag tag--doc">Documented · Oct 2025</span></dd>
-        </dl>
-        <p class="proj__desc">Critical contract checks were spread across several screens, so they were easy to miss and sometimes reviewed twice. I championed one consolidated review view, rolled it out to the teams and helped improve exception reason codes. Acknowledged by director-level leadership.</p>
-        <details class="more"><summary><span data-roll>View details</span> <span aria-hidden="true">→</span></summary>
-          <div class="more__body">
-            <p>A workflow change, not a change to the vendor's software. Sometimes the fix is the process, not a bot.</p>
-          </div>
-        </details>
-      </div>
-      <figure class="fig" data-flow="Screen A|Screen B|Screen C|One review view" data-merge="1" data-title="Consolidated review">
-        <figcaption><span>FIG. 06 — Review workflow</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-        <div class="fig__frame"><svg class="fig__svg" role="img" aria-label="Three separate screens merging into one review view"></svg></div>
-      </figure>
-    </div>
-  </article>
-
-  <div class="wrap">
-    <div class="also">
-      <span class="also__lbl">Also</span>
-      <ul>
-        <li>Contract data extraction <span class="tag tag--rep">In inventory · details confidential</span></li>
-        <li>Excel processing automation, 10–12 min → 30–45 sec <span class="tag tag--rep">Reported</span></li>
-        <li>Overage calculation and validation ideas <span class="tag tag--rep">Reported · not separately deployed</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 04 MANIFESTO ============ -->
-<section class="mani" data-hud="MANIFESTO" aria-labelledby="maniTitle">
-  <div class="stairs stairs--top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="wrap">
-    <div class="shead shead--ink"><span class="shead__no">04</span><span class="shead__lbl">Manifesto</span></div>
-    <h2 class="sr" id="maniTitle">Manifesto</h2>
-    <p class="mani__text" data-words>Most business problems aren't hard. They're repetitive. Finance taught me where the errors hide. AI lets me fix them fast. People still sign off.</p>
-  </div>
-  <div class="mani__big" aria-hidden="true"><span>MOST WORK REPEATS.</span><span>MOST WORK REPEATS.</span></div>
-</section>
-
-<!-- ============ 05 SERVICES ============ -->
-<section class="services" id="services" data-hud="SERVICES" aria-labelledby="svcTitle">
-  <div class="stairs stairs--top stairs--dark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">05</span><span class="shead__lbl">Services</span></div>
-    <h2 class="mega" id="svcTitle">WHAT I<br>DO<i class="sq"></i></h2>
-    <p class="svc__intro">I look for repetitive work, reporting, exception handling and process bottlenecks, then pick the right fix: rules where rules are clear, AI where inputs are messy, people where judgement matters.</p>
-    <ol class="svc">
-      <li class="svc__row"><span class="svc__no">01</span><div class="svc__main"><h3 class="svc__t" data-roll>Exception checks</h3><p>Rule-based and AI checks that review every record and send people only the exceptions.</p><span class="svc__tags">RPA requirements · AI agents · QA</span></div><a class="svc__link" href="#p1" aria-label="See the checks bot, an example of this work">↗</a></li>
-      <li class="svc__row"><span class="svc__no">02</span><div class="svc__main"><h3 class="svc__t" data-roll>Work allocation</h3><p>Routing and worklists that send the right work to the right person, based on availability, workload and skills.</p><span class="svc__tags">Routing rules · Excel outputs</span></div><a class="svc__link" href="#p4" aria-label="See smart routing, an example of this work">↗</a></li>
-      <li class="svc__row"><span class="svc__no">03</span><div class="svc__main"><h3 class="svc__t" data-roll>Knowledge agents</h3><p>Assistants that find answers in past conversations and documents, and ask when they're unsure.</p><span class="svc__tags">Enterprise search · Glean</span></div><a class="svc__link" href="#p3" aria-label="See the knowledge agent, an example of this work">↗</a></li>
-      <li class="svc__row"><span class="svc__no">04</span><div class="svc__main"><h3 class="svc__t" data-roll>Documents to data</h3><p>Workflows that turn contracts, PDFs and spreadsheets into structured data a team can use.</p><span class="svc__tags">Extraction · Excel</span></div><a class="svc__link" href="#work" aria-label="See the work section">↗</a></li>
-      <li class="svc__row"><span class="svc__no">05</span><div class="svc__main"><h3 class="svc__t" data-roll>AI enablement</h3><p>Training and hands-on support so teams build and use AI themselves, with people responsible for accuracy.</p><span class="svc__tags">Training · adoption · platform feedback</span></div><a class="svc__link" href="#about" aria-label="See AI enablement in About">↗</a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 06 DEMO ============ -->
-<section class="demo" id="demo" data-hud="DEMO" aria-labelledby="demoTitle">
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">06</span><span class="shead__lbl">Try it · simulation</span></div>
-    <h2 class="mega mega--sm" id="demoTitle">SAMPLE VS.<br>EVERYTHING<i class="sq"></i></h2>
-    <p class="demo__intro">The idea behind the checks bot, at small scale. Forty fictional invoices, five generic rules. Compare a 5% manual sample with an automated run over every record.</p>
-
-    <div class="sim" id="sim">
-      <div class="sim__bar"><span>SIM-01 · Exception check</span><span class="sim__warn">Fictional data · generic rules · not a Cvent workflow</span></div>
-      <div class="sim__grid">
-        <div class="sim__controls">
-          <fieldset class="seg">
-            <legend>Method</legend>
-            <label><input type="radio" name="simMode" id="modeSample" value="sample"> <span>Manual sample · 5%</span></label>
-            <label><input type="radio" name="simMode" id="modeAll" value="all" checked> <span>Automated · all records</span></label>
-          </fieldset>
-          <fieldset class="rules">
-            <legend>Rules</legend>
-            <label><input type="checkbox" id="r_po" value="po" checked> Missing PO number</label>
-            <label><input type="checkbox" id="r_amt" value="amt" checked> Amount differs from order by more than 1%</label>
-            <label><input type="checkbox" id="r_date" value="date" checked> Invoice dated after contract end</label>
-            <label><input type="checkbox" id="r_cur" value="cur" checked> Currency differs from contract</label>
-            <label><input type="checkbox" id="r_dup" value="dup" checked> Duplicate invoice number</label>
-          </fieldset>
-          <button class="btn btn--accent sim__run" id="simRun" type="button"><span data-roll>Run check</span></button>
-          <div class="sim__out" aria-live="polite">
-            <div class="sim__m"><span>Checked</span><b id="mChecked">–</b></div>
-            <div class="sim__m"><span>Found</span><b id="mFound">–</b></div>
-            <div class="sim__m sim__m--miss"><span>Missed</span><b id="mMissed">–</b></div>
-          </div>
-          <p class="sim__msg" id="simMsg">Press "Run check" to start.</p>
-        </div>
-        <div class="sim__tablewrap" tabindex="0" aria-label="Fictional invoice records, scrollable">
-          <table class="sim__table" id="simTable">
-            <caption class="sr">Forty fictional invoices and their check results</caption>
-            <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">PO</th><th scope="col" class="num">Invoiced</th><th scope="col" class="num">Ordered</th><th scope="col">Cur.</th><th scope="col">Dated</th><th scope="col">Result</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="sim__report" id="simReport" hidden>
-        <h3>Exception report</h3>
-        <ul id="simReportList"></ul>
-      </div>
-    </div>
-
-    <div class="fit" id="fit">
-      <div class="fit__intro">
-        <span class="shead__lbl">Quick check</span>
-        <h3>Is your process worth automating?</h3>
-        <p>Five questions, a rough starting point. A rule of thumb, not an assessment. Copy the result as a brief and send it to me.</p>
-      </div>
-      <form class="fit__form" id="fitForm">
-        <label class="fit__desc" for="fitDesc">The task, in a sentence <span>(optional)</span>
-          <input id="fitDesc" type="text" maxlength="200" placeholder="e.g. Matching supplier invoices to purchase orders every morning">
-        </label>
-        <fieldset class="q"><legend>How often does it happen?</legend>
-          <label><input type="radio" name="freq" value="0"><span>Rarely</span></label>
-          <label><input type="radio" name="freq" value="1"><span>Weekly</span></label>
-          <label><input type="radio" name="freq" value="2" checked><span>Daily</span></label>
-          <label><input type="radio" name="freq" value="3"><span>Many times a day</span></label>
-        </fieldset>
-        <fieldset class="q"><legend>How long does it take each time?</legend>
-          <label><input type="radio" name="time" value="0"><span>Under 5 min</span></label>
-          <label><input type="radio" name="time" value="1" checked><span>5–30 min</span></label>
-          <label><input type="radio" name="time" value="2"><span>Over 30 min</span></label>
-        </fieldset>
-        <fieldset class="q"><legend>Are the rules clear?</legend>
-          <label><input type="radio" name="rules" value="0"><span>Mostly judgement</span></label>
-          <label><input type="radio" name="rules" value="1"><span>Partly</span></label>
-          <label><input type="radio" name="rules" value="2" checked><span>Clear rules</span></label>
-        </fieldset>
-        <fieldset class="q"><legend>What do the inputs look like?</legend>
-          <label><input type="radio" name="input" value="0"><span>Emails and PDFs</span></label>
-          <label><input type="radio" name="input" value="1"><span>A mix</span></label>
-          <label><input type="radio" name="input" value="2" checked><span>Spreadsheets or systems</span></label>
-        </fieldset>
-        <fieldset class="q"><legend>How costly is a mistake?</legend>
-          <label><input type="radio" name="risk" value="0"><span>Low</span></label>
-          <label><input type="radio" name="risk" value="1" checked><span>Medium</span></label>
-          <label><input type="radio" name="risk" value="2"><span>High</span></label>
-        </fieldset>
-      </form>
-      <div class="fit__result" aria-live="polite">
-        <p class="fit__level" id="fitLevel">High fit</p>
-        <div class="fit__bar"><span id="fitBar"></span></div>
-        <h4 id="fitPattern">Rules-based automation with an exception report</h4>
-        <p id="fitWhy">Clear rules and structured inputs suit a scheduled check that flags only the records a person needs to look at.</p>
-        <div class="fit__actions">
-          <button class="btn btn--accent" id="fitCopy" type="button"><span data-roll>Copy as a brief</span></button>
-          <a class="btn btn--line" id="fitMail" href="mailto:racheetdhameja03@gmail.com"><span data-roll>Send by email</span> ↗</a>
-        </div>
-        <p class="fit__copied" id="fitCopied" role="status"></p>
-        <textarea id="fitBrief" class="sr" readonly tabindex="-1" aria-hidden="true"></textarea>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 STACK ============ -->
-<section class="stack" data-hud="STACK" aria-labelledby="stackTitle">
-  <div class="wrap"><div class="shead"><span class="shead__no">07</span><span class="shead__lbl" id="stackTitle">Systems and tools I've worked in</span></div></div>
-  <div class="marq" aria-label="Claude, Glean, Salesforce, Oracle E-Business Suite, Ironclad, Excel, Power BI, Slack">
-    <div class="marq__track">
-      <span>CLAUDE</span><span>GLEAN</span><span>SALESFORCE</span><span>ORACLE EBS</span><span>IRONCLAD</span><span>EXCEL</span><span>POWER BI</span><span>SLACK</span>
-      <span aria-hidden="true">CLAUDE</span><span aria-hidden="true">GLEAN</span><span aria-hidden="true">SALESFORCE</span><span aria-hidden="true">ORACLE EBS</span><span aria-hidden="true">IRONCLAD</span><span aria-hidden="true">EXCEL</span><span aria-hidden="true">POWER BI</span><span aria-hidden="true">SLACK</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 08 ABOUT ============ -->
-<section class="about" id="about" data-hud="ABOUT" aria-labelledby="aboutTitle">
-  <div class="wrap about__grid">
-    <figure class="about__fig">
-      <figcaption><span>Racheet Dhameja / Portrait</span><span>Bengaluru, IN</span></figcaption>
-      <div class="about__frame"><img src="assets/racheet-slats.jpg" width="900" height="1088" loading="lazy" alt="Racheet Dhameja in a blue suit and red tie, in front of a wooden slat wall"><i class="c c--tl"></i><i class="c c--tr"></i><i class="c c--bl"></i><i class="c c--br"></i></div>
-      <span class="dimtag" data-dim=".about__frame" aria-hidden="true">0 × 0</span>
-    </figure>
-    <div class="about__copy">
-      <div class="shead"><span class="shead__no">08</span><span class="shead__lbl">About</span></div>
-      <h2 class="about__h" id="aboutTitle">Hi, I'm Racheet. A finance professional who builds automation by working with AI.</h2>
-      <div class="rot" aria-label="I automate daily checks, worklists, look-ups, exception reports and hand-offs">
-        <span class="rot__k" aria-hidden="true">I automate</span>
-        <span class="rot__win" aria-hidden="true"><span class="rot__list"><span>DAILY CHECKS</span><span>WORKLISTS</span><span>LOOK-UPS</span><span>EXCEPTION REPORTS</span><span>HAND-OFFS</span><span>DAILY CHECKS</span></span></span>
-      </div>
-      <p>I studied banking and insurance, started in finance roles, and joined Cvent's Contracts Management team in 2024. The work was full of repeatable checks, allocations and look-ups. I don't have a computer-science background, so I learned to build by working with AI: describing the process, the rules and the exceptions, then testing until the workflow held up.</p>
-      <p>That became a big part of my role. I created agents for my team, wrote the requirements behind a production RPA, and, as the designated AI Maven for Finance and Contracts Management, co-led agent-building training. I also gave feedback on and tested the enterprise AI platform across areas like spreadsheet support, model access, system connections and scheduled agents; the vendor built the changes. Today I'm an MBA candidate at NMIMS Bengaluru and Class Representative for my division.</p>
-
-      <h3 class="xp__h">Experience</h3>
-      <ol class="xp">
-        <li><time>2026 –</time><div><b>NMIMS Bengaluru</b><span>MBA candidate · Class Representative, Division B</span></div></li>
-        <li><time>2024 – 26</time><div><b>Cvent India</b><span>Contracts Management – Finance Associate</span></div></li>
-        <li><time>2024</time><div><b>Cvent India</b><span>Contract Management Intern</span></div></li>
-        <li><time>2024</time><div><b>Internshala</b><span>Student Counselling &amp; Support Intern</span></div></li>
-        <li><time>2023</time><div><b>NHPC Limited</b><span>Financial Analyst Intern · 1,100+ bank guarantees reviewed (reported)</span></div></li>
-        <li><time>2024</time><div><b>MSI, GGSIPU</b><span>BBA, Banking &amp; Insurance · CGPA 8.89 / 10</span></div></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="wrap award">
-    <figure class="award__fig award__fig--stage">
-      <figcaption><span>FIG. 07 — Award stage</span><span class="dimtag" data-dim="self">0 × 0</span></figcaption>
-      <img src="assets/award-stage.jpg" width="900" height="688" loading="lazy" alt="Stage screen announcing Racheet Dhameja as Tr[AI]lblazer of the Year">
-    </figure>
-    <div class="award__txt">
-      <span class="tag tag--doc">Documented</span>
-      <h3>TR[AI]LBLAZER<br>OF THE YEAR<i class="sq"></i></h3>
-      <p>Cvent India Companywide 2026, awarded 8 February 2026.</p>
-      <p class="award__also">Also: Problem Solver recognition, 2025.</p>
-    </div>
-    <figure class="award__fig award__fig--trophy">
-      <figcaption><span>FIG. 08 — Trophy</span></figcaption>
-      <img src="assets/award-trophy.jpg" width="400" height="1288" loading="lazy" alt="Crystal trophy engraved: Companywide 2026, Tr[AI]lblazer of the Year, awarded to Racheet Dhameja">
-    </figure>
-  </div>
-</section>
-
-<!-- ============ 09 BUILDS ============ -->
-<section class="builds" id="builds" data-hud="BUILDS" aria-labelledby="buildsTitle">
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">09</span><span class="shead__lbl">Independent builds</span></div>
-    <h2 class="mega mega--sm" id="buildsTitle">BUILT WITH<br>AI<i class="sq"></i></h2>
-    <p class="builds__intro">I define the problem, the rules and the edge cases, then iterate with AI tools until the thing works. Each build is labelled with how far it got.</p>
-    <ul class="idx">
-      <li class="idx__row"><span class="idx__no">B01</span><span class="idx__t">Job Hunt OS</span><span class="idx__d">Guided dashboard for job discovery, CV-based role suggestions, preferences and tracking, with approval before sensitive actions. Live applications and data sync not verified end to end.</span><span class="tag tag--proto">Prototype · mock mode</span></li>
-      <li class="idx__row"><span class="idx__no">B02</span><span class="idx__t">Multi-room event platform</span><span class="idx__d">Participant and admin dashboards for a timed, multi-round event across rooms: timers, accuracy-first scoring, extensions, pause and reset. Hosted multi-device use not verified.</span><span class="tag tag--proto">Tested locally</span></li>
-      <li class="idx__row"><span class="idx__no">B03</span><span class="idx__t">Content Studio</span><span class="idx__d">Workflow design for several content channels, built around official account authorisation and clear permission boundaries.</span><span class="tag tag--setup">Setup stage</span></li>
-      <li class="idx__row"><span class="idx__no">B04</span><span class="idx__t">India tourism analytics</span><span class="idx__d">Power BI dashboard on post-COVID tourism recovery by state, with screening ideas for hospitality expansion.</span><span class="tag tag--acad">Academic</span></li>
-      <li class="idx__row"><span class="idx__no">B05</span><span class="idx__t">FreshBasket retail analytics</span><span class="idx__d">One-page Power BI dashboard on profitability, store performance and marketing, with DAX measures such as profit margin.</span><span class="tag tag--acad">Academic</span></li>
-      <li class="idx__row"><span class="idx__no">B06</span><span class="idx__t">Kissan Gligs research</span><span class="idx__d">Survey of 74 respondents (convenience sample), willingness-to-pay, pricing, channels and market sizing for a hypothetical product.</span><span class="tag tag--acad">Academic · group</span></li>
-      <li class="idx__row"><span class="idx__no">B07</span><span class="idx__t">Valuation and cost of capital</span><span class="idx__d">Dividend discount valuation and cost-of-capital models with sensitivity analysis.</span><span class="tag tag--acad">Academic · group</span></li>
-      <li class="idx__row"><span class="idx__no">B08</span><span class="idx__t">This website</span><span class="idx__d">Designed and built with Claude from a fact-checked brief. The intro, HUD, diagrams, simulator and fit check are all written from scratch.</span><span class="tag tag--doc">You're on it</span></li>
-    </ul>
-    <p class="confidential"><i class="sq"></i>Currently contributing to AI architecture for an early-stage startup under a confidential engagement.</p>
-  </div>
-</section>
-
-<!-- ============ 10 CONTACT ============ -->
-<section class="contact" id="contact" data-hud="CONTACT" aria-labelledby="contactTitle">
-  <div class="marq marq--big" aria-hidden="true">
-    <div class="marq__track"><span>AUTOMATION</span><span>AI AGENTS</span><span>FINANCE OPS</span><span>EXCEPTION CHECKS</span><span>AUTOMATION</span><span>AI AGENTS</span><span>FINANCE OPS</span><span>EXCEPTION CHECKS</span></div>
-  </div>
-  <div class="wrap">
-    <div class="shead"><span class="shead__no">10</span><span class="shead__lbl">Contact</span></div>
-    <h2 class="mega" id="contactTitle">GOT A PROCESS<br>THAT EATS<br>HOURS?<i class="sq"></i></h2>
-    <div class="contact__grid">
-      <p>Tell me about repetitive work, reporting, exception handling or a process bottleneck. We can start with a short discovery conversation.</p>
-      <div class="contact__btns">
-        <a class="btn btn--accent btn--big" href="mailto:racheetdhameja03@gmail.com?subject=A%20process%20worth%20automating"><span data-roll>Email me</span> ↗</a>
-        <a class="btn btn--line btn--big" href="https://www.linkedin.com/in/racheet-dhameja-704676246/" target="_blank" rel="noopener"><span data-roll>LinkedIn</span> ↗</a>
-      </div>
-    </div>
-    <div class="mailrow">
-      <span class="mailrow__k">Email</span>
-      <a class="mailrow__v" href="mailto:racheetdhameja03@gmail.com">racheetdhameja03@gmail.com</a>
-      <button class="mailrow__copy" type="button" id="copyMail" data-copy="racheetdhameja03@gmail.com"><span data-roll>Copy</span></button>
-      <span class="mailrow__ok" id="copyMailOk" role="status"></span>
-    </div>
-    <p class="contact__note">No contact form on this site. Write directly, or use the <a href="#fit">fit check</a> to draft a brief first.</p>
-  </div>
   <footer class="foot">
-    <div class="wrap foot__in">
-      <span>© 2026 Racheet Dhameja · Bengaluru · <a href="mailto:racheetdhameja03@gmail.com">racheetdhameja03@gmail.com</a></span>
-      <span>Cvent is named only as a former employer. This site is personal and not affiliated with or endorsed by Cvent.</span>
-      <span class="foot__sig">RD<i class="sq"></i></span>
-    </div>
+    <span>Little bots are writing Racheet's record. Pick a door when you're ready.</span>
+    <span class="foot__legal">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. The other bots are original drawings, not official logos.</span>
   </footer>
-</section>
 </main>
 
-<!-- ============ FILM (an animated sequence, built from the site's own content) ============ -->
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Brand film: eight chapters in twenty seconds" hidden>
-  <div class="film__top">
-    <span class="film__brand">RD<i class="sq"></i> FILM · V1</span>
-    <span class="film__chap"><span id="fChapNo">01</span> / 08 — <span id="fChapName">HELLO</span></span>
-    <button class="film__close" id="filmClose" type="button" aria-label="Close the film"><span data-roll>Close</span> ✕</button>
-  </div>
-  <div class="film__stage" id="filmStage">
-    <div class="sc sc--hello" data-name="HELLO"><span class="sc__spec">Text / Word — Archivo Black 900</span><b class="sc__word">HELLO<i class="sq"></i></b></div>
-    <div class="sc sc--id" data-name="IDENTITY"><img class="sc__sil" src="assets/racheet-polo.png" alt=""><img class="sc__ph" src="assets/racheet-polo.png" alt=""><b class="sc__name"><small>I'M</small>RACHEET<br>DHAMEJA</b></div>
-    <div class="sc sc--origin" data-name="ORIGIN"><span class="sc__k">2024 — 2026 · Cvent India · Contracts Management</span><b class="sc__big">FINANCE<br>FIRST<i class="sq"></i></b></div>
-    <div class="sc sc--repeat" data-name="PROBLEM"><b>MOST WORK REPEATS.</b><b>MOST WORK REPEATS.</b><b>MOST WORK REPEATS.</b><b>MOST WORK REPEATS.</b><b>MOST WORK REPEATS.</b></div>
-    <div class="sc sc--system" data-name="SYSTEM"><span class="sc__k">FLOW / CHECKS BOT · abstracted</span><div class="sc__flow"><span>Report data</span><i></i><span>Rule checks</span><i></i><span class="is-flag">Exceptions</span><i></i><span>People review</span></div></div>
-    <div class="sc sc--result" data-name="RESULT"><span class="sc__k">QA coverage of eligible records · reported</span><b class="sc__count"><span id="fCount">5</span>%</b><span class="sc__k2">from sampled checks to every record</span></div>
-    <div class="sc sc--award" data-name="RECOGNITION"><img src="assets/award-stage.jpg" alt=""><b>TR[AI]LBLAZER<br>OF THE YEAR<i class="sq"></i></b><span class="sc__k">Cvent India Companywide 2026</span></div>
-    <div class="sc sc--sign" data-name="SIGNATURE"><b class="sc__rd">RD<i class="sq"></i></b><span class="sc__line">Searching for business problems that can be solved with automation.</span><span class="sc__k">racheetdhameja03@gmail.com</span></div>
-    <div class="film__grain" aria-hidden="true"></div>
-  </div>
-  <div class="film__ctrl">
-    <button class="film__play" id="filmPlay" type="button" aria-label="Pause">❚❚</button>
-    <span class="film__tc" id="filmTc">00:00 / 00:20</span>
-    <div class="film__bar" id="filmBar" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i id="filmFill"></i><div class="film__ticks" id="filmTicks"></div></div>
-    <button class="film__snd" id="filmSnd" type="button" aria-pressed="false"><span data-roll>Sound off</span></button>
-  </div>
+<div class="warp" id="warp" aria-hidden="true">
+  <div class="warp__clock"><i class="warp__h"></i><i class="warp__m"></i></div>
+  <b class="warp__txt">ONE MINUTE.</b>
 </div>
+<div class="slam" id="slam" aria-hidden="true"></div>
 
-<script src="main.js?v=9" defer></script>
+<script src="cover.js?v=2" defer></script>
 </body>
 </html>

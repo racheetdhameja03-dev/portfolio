@@ -1,0 +1,250 @@
+/* Cover page: little bots write Racheet's record in handwriting around two doors. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* What gets written. Only facts from the approved brief. *word* = red ink. u: underline. */
+  var LINES = [
+    { t: "Tr[AI]lblazer of the Year *2026* ★", u: "red" },
+    { t: "Checks bot went *LIVE* · 27 May 2026", u: "ink" },
+    { t: "QA coverage 5% → *100%* (reported)" },
+    { t: "Daily checks: 15–20 min → *<1 min*" },
+    { t: "~150 people trained on AI ✿" },
+    { t: "Searching for problems to automate!", u: "red" },
+    { t: "AI Maven · Finance & Contracts" },
+    { t: "Ex-Cvent · Contracts Mgmt, Finance" },
+    { t: "MBA @ NMIMS Bengaluru", u: "ink" },
+    { t: "BBA · CGPA *8.89* / 10" },
+    { t: "1,100+ bank guarantees @ NHPC" },
+    { t: "Problem Solver recognition 2025" },
+    { t: "Class Representative ☺" },
+    { t: "Knowledge agent on Glean" },
+    { t: "Smart routing + morning worklists" },
+    { t: "Review workflow rolled out · Oct 2025" },
+    { t: "Finance first. AI as the tool.", u: "ink" },
+    { t: "AI-assisted builder ✎" },
+    { t: "Order-to-cash · QA · exceptions" },
+    { t: "Bengaluru ☀" }
+  ];
+
+  /* The writers. Android robot: Google, CC BY 3.0. The other two are original drawings. */
+  var PEN = '<path d="M41 40 L52 54" stroke="#15141A" stroke-width="3.2" stroke-linecap="round"/><path d="M50.5 51.5 L53 56 L48.5 54z" fill="#15141A"/>';
+  var WRITERS = [
+    { tag: "android", svg: '<svg viewBox="0 0 46 58"><g fill="#3DDC84"><path d="M8 21a15 15 0 0 1 30 0z"/><rect x="8" y="23" width="30" height="21" rx="4"/><rect x="1" y="23" width="5.5" height="16" rx="2.75"/><rect x="39.5" y="23" width="5.5" height="16" rx="2.75"/><rect x="14" y="40" width="6" height="12" rx="3"/><rect x="26" y="40" width="6" height="12" rx="3"/></g><path d="M13 8l3 5M33 8l-3 5" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="15" r="1.8" fill="#fff"/><circle cx="29" cy="15" r="1.8" fill="#fff"/>' + PEN + '</svg>' },
+    { tag: "gemini-ish", svg: '<svg viewBox="0 0 46 58"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F7DF7"/><stop offset="1" stop-color="#B07CF6"/></linearGradient></defs><path d="M23 2 C25 18 30 23 44 25 C30 27 25 32 23 48 C21 32 16 27 2 25 C16 23 21 18 23 2z" fill="url(#gg)"/><circle cx="19" cy="24" r="2.2" fill="#fff"/><circle cx="27" cy="24" r="2.2" fill="#fff"/><path d="M19.5 30q3.5 3 7 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18 46v8M28 46v8" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' },
+    { tag: "gpt-ish", svg: '<svg viewBox="0 0 46 58"><circle cx="23" cy="24" r="20" fill="#15141A"/><path d="M15 31c-4-6 1-14 8-13s10 9 5 13-11 0-9-5 8-5 9-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17" cy="15" r="1.9" fill="#fff"/><circle cx="29" cy="15" r="1.9" fill="#fff"/><path d="M17 43v11M29 43v11" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' }
+  ];
+  var TIP = { x: 53, y: 56 };   // pen tip inside the 46x58 writer box (scaled below)
+
+  var page = $("#page"), canvas = $("#canvas"), writersEl = $("#writers");
+  var measureCtx = document.createElement("canvas").getContext("2d");
+  var placed = [], bots = [], running = false, lastW = 0;
+
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function plain(t) { return t.replace(/\*/g, ""); }
+  function html(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*([^*]+)\*/g, "<em>$1</em>"); }
+  function rel(el) { var p = page.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - p.left, t: r.top - p.top, r: r.right - p.left, b: r.bottom - p.top }; }
+
+  function layout() {
+    canvas.innerHTML = ""; placed = [];
+    var W = page.clientWidth, H = page.clientHeight;
+    var row = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--row")) || 44;
+    var fs = row >= 40 ? Math.min(24, Math.max(18, W / 64)) : 16;
+    measureCtx.font = "700 " + fs + "px Gaegu";
+    var head = rel($(".top")), foot = rel($(".foot"));
+    var pad = 14, xMin = Math.max(16, parseFloat(getComputedStyle(page).paddingLeft) || 0) + 62, xMax = W - 18;
+    var blocks = [rel($(".doors__row")), rel($(".ask"))].map(function (b) { return { l: b.l - 22, r: b.r + 22, t: b.t - 16, b: b.b + 18 }; });
+    var R = rnd(W * 7 + 13);
+    // free intervals on every ruled line between header and footer
+    var rows = [];
+    for (var k = 1; ; k++) {
+      var base = 14 + k * row - 1 - 5;            // text baseline sits just above the ruled line
+      var top = base - fs * 0.95, bot = base + fs * 0.3;
+      if (bot > foot.t - 4) break;
+      if (top < head.b + 2) continue;
+      var segs = [[xMin, xMax]];
+      blocks.forEach(function (b) {
+        if (bot < b.t || top > b.b) return;
+        var next = [];
+        segs.forEach(function (s) {
+          if (b.r <= s[0] || b.l >= s[1]) { next.push(s); return; }
+          if (b.l > s[0]) next.push([s[0], b.l]);
+          if (b.r < s[1]) next.push([b.r, s[1]]);
+        });
+        segs = next;
+      });
+      rows.push({ y: base, segs: segs });
+    }
+    function freeAt(r, x0, x1) { return rows[r] && rows[r].segs.some(function (s) { return s[0] <= x0 && s[1] >= x1; }); }
+    function take(r, x0, x1) {
+      var out = [];
+      rows[r].segs.forEach(function (s) {
+        if (s[1] <= x0 || s[0] >= x1) { out.push(s); return; }
+        if (x0 - 30 - s[0] > 60) out.push([s[0], x0 - 30]);
+        if (s[1] - (x1 + 30) > 60) out.push([x1 + 30, s[1]]);
+      });
+      rows[r].segs = out;
+    }
+    function wrap(text, maxW) {
+      var words = text.split(" "), lines = [], cur = "";
+      words.forEach(function (w) {
+        var t = cur ? cur + " " + w : w;
+        if (cur && measureCtx.measureText(plain(t)).width > maxW) { lines.push(cur); cur = w; } else cur = t;
+      });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    // try spots in a shuffled order so the page fills unevenly, like real writing
+    function spots() {
+      var list = [];
+      rows.forEach(function (rw, r) { rw.segs.forEach(function (s) { list.push({ r: r, a: s[0], b: s[1] }); }); });
+      for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = list[i]; list[i] = list[j]; list[j] = t; }
+      return list;
+    }
+    LINES.forEach(function (line, n) {
+      var full = measureCtx.measureText(plain(line.t)).width + 6;
+      var tries = [[line.t]];
+      [230, 170].forEach(function (mw) { if (full > mw) tries.push(wrap(line.t, mw)); });
+      for (var t = 0; t < tries.length; t++) {
+        var parts = tries[t];
+        var ws = parts.map(function (p) { return measureCtx.measureText(plain(p)).width + 6; });
+        var mw = Math.max.apply(null, ws);
+        var list = spots();
+        for (var s = 0; s < list.length; s++) {
+          var sp = list[s];
+          if (sp.b - sp.a < mw + pad) continue;
+          var x = sp.a + R() * (sp.b - sp.a - mw);
+          var ok = true;
+          for (var q = 1; q < parts.length; q++) if (!freeAt(sp.r + q, x, x + mw)) { ok = false; break; }
+          if (!ok) continue;
+          var rot = (R() - 0.5) * (parts.length > 1 ? 2.4 : 5);
+          parts.forEach(function (p, q) {
+            take(sp.r + q, x, x + ws[q]);
+            placed.push({ line: { t: p, u: q === parts.length - 1 ? line.u : null }, x: x, y: rows[sp.r + q].y, w: ws[q], fs: fs, rot: rot, n: n });
+          });
+          return;
+        }
+      }
+    });
+    placed.forEach(function (p) {
+      var el = document.createElement("span");
+      el.className = "ink";
+      el.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + (p.y - p.fs * 0.82).toFixed(1) + "px;--fs:" + p.fs.toFixed(1) + "px;transform:rotate(" + p.rot.toFixed(2) + "deg)";
+      el.innerHTML = html(p.line.t);
+      if (p.line.u) el.insertAdjacentHTML("beforeend", '<svg class="ink__u ink__u--' + p.line.u + '" viewBox="0 0 200 10" preserveAspectRatio="none"><path d="M2 6 Q 25 1 50 6 T 100 6 T 150 6 T 198 5"/></svg>');
+      canvas.appendChild(el); p.el = el;
+    });
+    lastW = W;
+  }
+
+  function makeBots() {
+    var scale = window.innerWidth < 760 ? 0.74 : 1;
+    WRITERS.forEach(function (w, i) {
+      var d = document.createElement("div");
+      d.className = "writer";
+      d.innerHTML = w.svg + '<span class="writer__tag">' + w.tag + "</span>";
+      writersEl.appendChild(d);
+      bots.push({ el: d, x: 0, y: 0, scale: scale, i: i });
+    });
+  }
+  function place(b, x, y) { b.x = x; b.y = y; b.el.style.transform = "translate(" + (x - TIP.x * b.scale).toFixed(1) + "px," + (y - TIP.y * b.scale).toFixed(1) + "px)"; }
+  function parkBots() {
+    var row = rel($(".doors__row")), ask = rel($(".ask"));
+    // resting spots: peeking over the door frames and from the gap between the doors
+    var spots = [[row.l + 30, row.b + 2], [(row.l + row.r) / 2 + 26, (row.t + row.b) / 2 + 24], [row.r + 4, row.t + 70]];
+    bots.forEach(function (b, i) {
+      b.el.classList.add("is-idle");
+      if (reduce) { place(b, spots[i][0], spots[i][1]); return; }
+      moveTo(b, spots[i][0], spots[i][1], 700);
+    });
+  }
+  function moveTo(b, x, y, ms) {
+    return new Promise(function (res) {
+      var from = b.el.style.transform || "translate(0,0)";
+      place(b, x, y);
+      var anim = b.el.animate([{ transform: from }, { transform: b.el.style.transform }], { duration: ms, easing: "cubic-bezier(.4,0,.2,1)" });
+      anim.onfinish = res;
+    });
+  }
+  function write(b, p) {
+    var rad = p.rot * Math.PI / 180;
+    var sx = p.x, sy = p.y, ex = p.x + Math.cos(rad) * p.w, ey = p.y + Math.sin(rad) * p.w;
+    var dur = Math.max(900, Math.min(2600, plain(p.line.t).length * 62));
+    return moveTo(b, sx, sy, 420).then(function () {
+      return new Promise(function (res) {
+        p.el.animate([{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)" }], { duration: dur, easing: "linear", fill: "forwards" });
+        var from = b.el.style.transform;
+        place(b, ex, ey);
+        var wob = [];
+        for (var s = 0; s <= 10; s++) {
+          var f = s / 10, x = sx + (ex - sx) * f, y = sy + (ey - sy) * f + (s % 2 ? -4 : 2);
+          wob.push({ transform: "translate(" + (x - TIP.x * b.scale).toFixed(1) + "px," + (y - TIP.y * b.scale).toFixed(1) + "px)" });
+        }
+        wob[0] = { transform: from };
+        var a = b.el.animate(wob, { duration: dur, easing: "linear" });
+        a.onfinish = function () { p.el.classList.add("is-done"); res(); };
+      });
+    });
+  }
+
+  function showAll() { placed.forEach(function (p) { p.el.classList.add("is-done"); }); }
+
+  function run() {
+    var queue = placed.slice();
+    running = true;
+    var pending = bots.length;
+    bots.forEach(function (b, i) {
+      // start each writer at the edge of the page, staggered
+      place(b, i === 1 ? page.clientWidth + 40 : -40, 120 + i * 140);
+      setTimeout(function step() {
+        var p = queue.shift();
+        if (!p) { if (--pending === 0) { running = false; store("rd-cover-written", "1"); parkBots(); } return; }
+        write(b, p).then(function () { setTimeout(step, 120); });
+      }, 300 + i * 450);
+    });
+  }
+
+  function start() {
+    layout(); makeBots();
+    if (reduce || store("rd-cover-written")) { showAll(); parkBots(); }
+    else run();
+  }
+  (document.fonts && document.fonts.load ? document.fonts.load("700 24px Gaegu") : Promise.resolve()).then(start, start);
+
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (running || Math.abs(page.clientWidth - lastW) < 2) return;
+      layout(); showAll(); parkBots();
+    }, 200);
+  });
+
+  /* ---------- the doors ---------- */
+  function hijack(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0); }
+  $("#doorShort").addEventListener("click", function (e) {
+    if (reduce || !hijack(e)) return;
+    e.preventDefault();
+    var door = this, href = this.href, warp = $("#warp");
+    door.classList.add("is-go");
+    var w = $(".w-watch", door).getBoundingClientRect();
+    warp.style.setProperty("--x", (w.left + w.width / 2) + "px");
+    warp.style.setProperty("--y", (w.top + w.height / 2) + "px");
+    setTimeout(function () { warp.classList.add("is-on"); }, 260);
+    setTimeout(function () { location.href = href; }, 1250);
+  });
+  $("#doorLong").addEventListener("click", function (e) {
+    if (reduce || !hijack(e)) return;
+    e.preventDefault();
+    var door = this, href = this.href;
+    door.classList.add("is-go");
+    setTimeout(function () { page.classList.add("is-shake"); $("#slam").classList.add("is-on"); }, 380);
+    setTimeout(function () { location.href = href; }, 900);
+  });
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll(".is-go, .is-on, .is-shake").forEach(function (x) { x.classList.remove("is-go", "is-on", "is-shake"); });
+  });
+})();

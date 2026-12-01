@@ -11,9 +11,9 @@ Contact: racheetdhameja03@gmail.com · [LinkedIn](https://www.linkedin.com/in/ra
 
 A static site: plain HTML, CSS and JavaScript with no build step and no tracking. Designed and built with Claude.
 
-- `index.html`: all page content
-- `styles.css`: design tokens at the top, then styles by section
-- `main.js`: intro, HUD, scroll effects, film player, diagrams, simulator and fit check
+- `index.html`, `cover.css`, `cover.js`: the cover page (pick the short or detailed version)
+- `short/`: the 1-minute portfolio
+- `detailed/`: the full portfolio
 - `assets/`: images
 
 Run locally: `python -m http.server 8000`, then open http://localhost:8000.
