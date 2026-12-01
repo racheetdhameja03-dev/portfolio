@@ -493,7 +493,7 @@
     var data = projs.map(function (a, i) {
       var title = $(".proj__title", a).innerHTML.replace(/<br\s*\/?>/gi, " ");
       var dds = $$(".meta dd", a);
-      return { id: a.id, no: pad(i + 1), title: title, type: dds[0] ? dds[0].textContent : "", role: dds[1] ? dds[1].textContent : "", tag: $(".meta .tag", a) ? $(".meta .tag", a).outerHTML : "", svg: $(".fig__svg", a) };
+      return { id: a.id, no: pad(i + 1), title: title, type: dds[0] ? dds[0].textContent : "", role: dds[1] ? dds[1].textContent : "", tag: $(".meta .tag", a) ? $(".meta .tag", a).outerHTML : "", svg: $(".fig__svg", a), desc: $(".proj__desc", a) ? $(".proj__desc", a).textContent : "" };
     });
     var N = data.length;
     var names = $("#wcubeNames");
@@ -516,6 +516,11 @@
       fill(i - 1); fill(i); fill(i + 1);
       nameEls.forEach(function (n, k) { n.classList.toggle("is-on", k === i); n.classList.toggle("is-done", k < i); });
       $("#wcubeNo").textContent = pad(i + 1);
+      var d = data[i], wp = $("#wpanel");
+      wp.innerHTML = '<p class="wp__k"><b>' + d.no + ' / ' + pad(N) + '</b> Selected work ' + d.tag + '</p><h3 class="wp__t">' + d.title + '</h3>' +
+        '<p class="wp__meta">' + d.type + '<br><span>' + d.role + '</span></p><p class="wp__x">' + d.desc + '</p>' +
+        '<a class="wp__go" href="#' + d.id + '">Read the full case <span aria-hidden="true">↓</span></a>';
+      wp.classList.remove("is-swap"); void wp.offsetWidth; wp.classList.add("is-swap");
     }
     function paintCube() {
       var vh = window.innerHeight, range = wrap.offsetHeight - vh;
@@ -523,7 +528,7 @@
       var pos = p * (N - 1), base = Math.floor(pos), frac = pos - base;
       var turn = ease(clamp((frac - 0.5) / 0.5, 0, 1));
       if (base >= N - 1) { base = N - 1; turn = 0; }
-      cube.style.transform = "rotateX(" + ((base + turn) * 90).toFixed(2) + "deg)";
+      cube.style.transform = "rotateX(" + ((base + turn) * 90).toFixed(2) + "deg) rotateY(" + (-14 + Math.sin((base + turn) * 1.3) * 6).toFixed(2) + "deg)";
       step(turn > 0.5 ? base + 1 : base);
       var h = nameEls[0] ? nameEls[0].offsetHeight : 90;
       names.style.transform = "translateY(" + (-(base + turn) * h - h / 2).toFixed(1) + "px)";

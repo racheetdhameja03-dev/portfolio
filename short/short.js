@@ -1,4 +1,4 @@
-/* Short portfolio: scroll-turned cube, typed by three AI writers. No dependencies. */
+/* Short portfolio: the whole page is one scroll-turned cube. No dependencies. */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6,119 +6,147 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var MAIL = "racheetdhameja03@gmail.com", IN = "https://www.linkedin.com/in/racheet-dhameja-704676246/";
 
-  /* The record: only approved claims, with their labels. */
-  var ITEMS = [
-    { name: "Checks bot", stat: "LIVE · 27 May 2026", tag: ["doc", "Documented"], text: "A scheduled RPA checks every eligible record and sends one exception report. I wrote the concept and requirements; the tech team built it." },
-    { name: "5% → 100%", stat: "QA coverage", tag: ["rep", "Reported"], text: "Coverage of eligible records went from sampled checks to every record. Coverage, not a claim of perfect accuracy." },
-    { name: "Error flagging", stat: "15–20 min → <1 min", tag: ["rep", "Reported"], text: "An AI agent I built flags contract discrepancies each day, so people only review what needs a look." },
-    { name: "Knowledge agent", stat: "Built on Glean", tag: ["rep", "In agent inventory"], text: "Finds past answers in years of team conversations, summarises them, and asks a follow-up when context is thin." },
-    { name: "Smart routing", stat: "Morning worklists", tag: ["rep", "In agent inventory"], text: "Sends work to the right person by availability, workload and skill, then builds each morning's assignment list." },
-    { name: "Review workflow", stat: "Rolled out · Oct 2025", tag: ["doc", "Documented"], text: "Brought scattered contract checks into one review view. Acknowledged by director-level leadership." },
-    { name: "AI enablement", stat: "~150 people", tag: ["rep", "Estimate"], text: "As AI Maven for Finance, I co-led agent-building training and helped colleagues build their own agents." },
-    { name: "Tr[AI]lblazer", stat: "of the Year 2026", tag: ["doc", "Documented"], text: "Cvent India Companywide award, 8 February 2026. Also: Problem Solver recognition, 2025." }
+  /* Every step: what the cube face shows, what the right panel says, and its background word.
+     Only approved claims, with their labels. */
+  var STEPS = [
+    { ch: "Intro", bg: "Intro", face: "photo",
+      k: "Hello", t: "I automate the boring parts of finance operations.",
+      x: "I'm <strong>Racheet Dhameja</strong>: ex-Cvent finance operations, now an MBA candidate at NMIMS Bengaluru. I find repetitive work and turn it into AI workflows and automation, with people still signing off." },
+    { ch: "Problem", bg: "The problem", face: "pixel",
+      k: "The problem", t: 'Most businesses don\'t have a people problem.<span class="pixel">They have a repetition problem.</span>',
+      list: ["Checking the same things by hand", "QA that only samples a few records", "Sorting the morning work manually", "Answers buried in old chats", "Exceptions found too late"] },
+    { ch: "Built", bg: "Checks bot", face: "typed", stat: "LIVE · 27 May 2026", tag: ["doc", "Documented"],
+      k: "What I built · 01", t: "Post-implementation checks bot",
+      x: "Quality checks were manual and sample-based. I wrote the <strong>concept and business requirements</strong>; the technical team built the RPA. It now checks every eligible record four times a day and sends one exception report.",
+      type: "Scheduled RPA · every eligible record · one consolidated exception report." },
+    { ch: "Built", bg: "5% → 100%", face: "typed", stat: "QA coverage", tag: ["rep", "Reported"],
+      k: "What I built · 02", t: "From sampling to every record",
+      x: "Reported coverage of eligible records went from about <strong>5% (sampled)</strong> to <strong>100%</strong> after the checks bot went live. Coverage is what gets checked, not a claim of perfect accuracy.",
+      type: "Coverage of eligible records: 5% → 100% (reported)." },
+    { ch: "Built", bg: "Error flagging", face: "typed", stat: "15–20 min → <1 min", tag: ["rep", "Reported"],
+      k: "What I built · 03", t: "Daily error-flagging agent",
+      x: "An AI agent I designed and created applies standard checks to implemented contracts and flags only the exceptions for a person to confirm.",
+      type: "Implemented record → validation → flagged exceptions → human review." },
+    { ch: "Built", bg: "Knowledge agent", face: "typed", stat: "Built on Glean", tag: ["rep", "In agent inventory"],
+      k: "What I built · 04", t: "Team knowledge agent",
+      x: "Answers were buried in years of team conversations. My workflow finds relevant past answers, summarises them, and asks a follow-up question when context is thin.",
+      type: "Question → enterprise search → summary → answer or clarifying question." },
+    { ch: "Built", bg: "Smart routing", face: "typed", stat: "Morning worklists", tag: ["rep", "In agent inventory"],
+      k: "What I built · 05", t: "Availability-aware routing",
+      x: "Routing that weighs availability, workload and specialisation, extended into structured Excel assignment lists each morning. No more sorting contracts by hand.",
+      type: "Incoming work → specialist routing → capacity split → morning worklist." },
+    { ch: "Built", bg: "Review workflow", face: "typed", stat: "Rolled out · Oct 2025", tag: ["doc", "Documented"],
+      k: "What I built · 06", t: "One contract-review view",
+      x: "Critical checks were spread across screens. I championed one consolidated review view and rolled it out, acknowledged by director-level leadership.",
+      type: "Three scattered screens → one review view." },
+    { ch: "Built", bg: "AI enablement", face: "typed", stat: "~150 people", tag: ["rep", "Estimate"],
+      k: "What I built · 07", t: "Helping a finance org use AI",
+      x: "As the designated <strong>AI Maven for Finance</strong>, I co-led agent-building training and helped colleagues build their own agents. Around 150 people trained or supported (my estimate).",
+      type: "Training · agent building · platform feedback and testing." },
+    { ch: "Built", bg: "Tr[AI]lblazer", face: "image", stat: "of the Year 2026", tag: ["doc", "Documented"],
+      k: "Recognition", t: "Tr[AI]lblazer of the Year",
+      x: "Cvent India Companywide 2026, awarded 8 February 2026. Also: Problem Solver recognition, 2025." },
+    { ch: "Contact", bg: "Say hi", face: "contact",
+      k: "Get in touch", t: "Got a process that eats hours every week?",
+      x: "Repetitive work, reporting, exception handling, process bottlenecks. Tell me about one and we'll start with a short discovery conversation.",
+      cta: true }
   ];
   var WRITERS = ["Claude", "ChatGPT", "Gemini"];
-  var N = ITEMS.length;
+  var N = STEPS.length;
+  function strip(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
 
-  // plain-text record (screen readers, reduced motion)
-  $("#record").innerHTML = ITEMS.map(function (it) {
-    return "<li><b>" + esc(it.name) + "</b>" + esc(it.stat) + " · " + esc(it.text) + " (" + it.tag[1] + ")</li>";
+  // the text version
+  $("#recordList").innerHTML = STEPS.map(function (s) {
+    return "<li><b>" + esc(strip(s.t)) + "</b>" + (s.x ? strip(s.x) : "") + (s.list ? " " + s.list.join(". ") + "." : "") + (s.stat ? " (" + esc(s.stat) + (s.tag ? ", " + s.tag[1] : "") + ")" : "") + "</li>";
   }).join("");
-  $("#stepAll").textContent = pad(N);
-
-  /* chapter nav */
-  var chapLinks = $$(".chap a");
-  if ("IntersectionObserver" in window) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        chapLinks.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + en.target.id); });
-      });
-    }, { rootMargin: "-50% 0px -49% 0px" });
-    ["intro", "problem", "built", "contact"].forEach(function (id) { co.observe(document.getElementById(id)); });
-  }
-  /* ring of screens (Grilled Pixels style): abstract illustrations of the workflows, spinning with scroll */
-  var ring = $("#ring");
-  if (ring) {
-    var SCREENS = ["Exception report", "Morning worklist", "QA checks · 4×/day", "Knowledge search", "Routing rules", "ERP exceptions", "Contract review", "AI training", "Data extraction", "Excel bot"];
-    var R = 285, step = 360 / SCREENS.length;
-    ring.innerHTML = SCREENS.map(function (t, i) {
-      var rows = "";
-      for (var k = 0; k < 5; k++) rows += '<span class="' + (k === (i * 3) % 5 ? "f" : k === (i + 2) % 5 ? "ok" : "") + '" style="width:' + (55 + ((i * 7 + k * 13) % 45)) + '%"></span>';
-      var chart = "";
-      if (i % 2) for (var c = 0; c < 6; c++) chart += '<b style="height:' + (25 + ((i * 11 + c * 17) % 70)) + '%"></b>';
-      return '<div class="scr" style="transform:rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)"><div class="scr__bar"><span>' + esc(t.toUpperCase()) + '</span><i></i></div>' +
-        (chart ? '<div class="scr__chart">' + chart + '</div>' : '<div class="scr__rows">' + rows + '</div>') + '</div>';
-    }).join("");
-    var spin = 0, lastT = performance.now();
-    (function turn(now) {
-      if (!reduce) spin += Math.min(0.05, (now - lastT) / 1000) * 9; lastT = now;
-      ring.style.transform = "rotateX(-12deg) rotateY(" + (-(spin + window.scrollY * 0.12)).toFixed(2) + "deg)";
-      if (!reduce) requestAnimationFrame(turn);
-    })(lastT);
-  }
-
   if (reduce) return;
 
-  /* names list (outlined, Belen Jones style) */
-  var names = $("#names");
-  names.innerHTML = ITEMS.map(function (it) { return "<li>" + esc(it.name) + "</li>"; }).join("");
-  var nameEls = $$("li", names);
+  $("#hudAll").textContent = pad(N);
+  var show = $("#show"), cube = $("#cube"), faces = $$(".face", cube), panel = $("#panel"), bg = $("#bgtext"), writers = $$("#writers span");
+  show.style.height = (N * 80 + 60) + "vh";
+  bg.innerHTML = STEPS.map(function (s) { return "<li>" + esc(s.bg) + "</li>"; }).join("");
+  var bgEls = $$("li", bg);
 
-  /* cube */
-  var cube = $("#cube"), faces = $$(".face", cube), writers = $$("#writers span"), built = $("#built");
-  var cur = -1, typer = null;
+  // chapter jump links
+  var chapters = [];
+  STEPS.forEach(function (s, i) { if (!chapters.some(function (c) { return c.ch === s.ch; })) chapters.push({ ch: s.ch, i: i }); });
+  $("#steps").innerHTML = chapters.map(function (c) { return '<a href="#" data-i="' + c.i + '">' + c.ch + "</a>"; }).join("");
+  var stepLinks = $$("#steps a");
+  stepLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var i = +a.getAttribute("data-i"), range = show.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: show.offsetTop + range * (i / (N - 1)) + 2, behavior: "smooth" });
+    });
+  });
+
   function faceHTML(i) {
-    var it = ITEMS[i];
-    return '<div class="face__by"><span>✎ written by <b>' + WRITERS[i % 3] + '</b></span><span>' + pad(i + 1) + " / " + pad(N) + '</span></div>' +
-      '<div class="face__body"><h3 class="face__t">' + esc(it.name) + '</h3><p class="face__type"></p></div>' +
-      '<div class="face__foot"><span class="face__stat">' + esc(it.stat) + '</span><span class="tag tag--' + it.tag[0] + '">' + esc(it.tag[1]) + "</span></div>";
+    var s = STEPS[i], top = '<div class="f__top"><span>' + (s.face === "typed" ? "✎ written by <b>" + WRITERS[i % 3] + "</b>" : esc(s.k)) + "</span><span>" + pad(i + 1) + " / " + pad(N) + "</span></div>";
+    if (s.face === "photo") return top + '<img src="../assets/racheet-polo.png" alt=""><div class="f__name">RACHEET<br>DHAMEJA<i class="sq"></i></div>';
+    if (s.face === "pixel") return top + '<div class="f__mid"><div class="f__pix">Repetition<br>problem.</div><div class="f__icons"><span>✓</span><span>%</span><span>⇄</span><span>?</span><span>!</span></div></div><div class="f__bot"><span class="f__stat">5 time sinks</span></div>';
+    if (s.face === "image") return '<img src="../assets/award-stage.jpg" alt="">' + top.replace('class="f__top"', 'class="f__top" style="position:absolute;top:clamp(16px,2vw,28px);left:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px)"') +
+      '<div class="f__over"><div class="f__big">Tr[AI]lblazer<br>of the year<i class="sq"></i></div><div class="f__bot"><span class="f__stat">2026</span><span class="tag tag--doc">Documented</span></div></div>';
+    if (s.face === "contact") return top + '<div class="f__mid"><div class="f__big">Say hi<i class="sq"></i></div><div class="f__mail">' + MAIL + '</div></div><div class="f__bot"><span class="f__stat">RD</span><span class="tag tag--doc">Open to projects</span></div>';
+    return top + '<div class="f__mid"><div class="f__big">' + esc(s.bg) + '</div><p class="f__type"></p></div><div class="f__bot"><span class="f__stat">' + esc(s.stat) + '</span><span class="tag tag--' + s.tag[0] + '">' + esc(s.tag[1]) + "</span></div>";
   }
   function fill(i) {
     if (i < 0 || i >= N) return;
     var f = faces[i % 4];
     if (f.getAttribute("data-i") === String(i)) return;
-    f.setAttribute("data-i", i); f.classList.remove("is-typed");
+    f.setAttribute("data-i", i);
+    f.className = "face face--" + STEPS[i].face;
     f.innerHTML = faceHTML(i);
-    f.querySelector(".face__type").textContent = "";
   }
+  var typer = null;
   function type(i) {
     clearInterval(typer);
-    var f = faces[i % 4], p = f.querySelector(".face__type"), txt = ITEMS[i].text, k = 0;
-    if (f.classList.contains("is-typed")) return;
-    p.textContent = "";
-    typer = setInterval(function () {
-      k += 2; p.textContent = txt.slice(0, k);
-      if (k >= txt.length) { clearInterval(typer); f.classList.add("is-typed"); }
-    }, 22);
+    var s = STEPS[i], f = faces[i % 4], p = $(".f__type", f);
+    if (!p || f.classList.contains("is-typed")) return;
+    var k = 0; p.textContent = "";
+    typer = setInterval(function () { k += 2; p.textContent = s.type.slice(0, k); if (k >= s.type.length) { clearInterval(typer); f.classList.add("is-typed"); } }, 24);
   }
+  function panelHTML(i) {
+    var s = STEPS[i], h = '<p class="p__k"><b>' + pad(i + 1) + "</b>" + esc(s.k) + (s.tag ? ' <span class="tag tag--' + s.tag[0] + '">' + esc(s.tag[1]) + "</span>" : "") + "</p>";
+    h += '<h2 class="p__t">' + s.t + "</h2>";
+    if (s.x) h += '<p class="p__x">' + s.x + "</p>";
+    if (s.list) h += '<ul class="p__list">' + s.list.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
+    if (s.cta) h += '<div class="p__btns"><a class="btn btn--accent" href="mailto:' + MAIL + '?subject=A%20process%20worth%20automating">Email me ↗</a><a class="btn" href="' + IN + '" target="_blank" rel="noopener">LinkedIn ↗</a></div>' +
+      '<p class="p__x">' + MAIL + '</p><div class="p__btns"><a class="btn btn--light" href="../detailed/">Want the full story? Detailed portfolio →</a></div>';
+    return h;
+  }
+  var cur = -1;
   function setStep(i) {
     if (i === cur) return;
     cur = i;
     fill(i - 1); fill(i); fill(i + 1);
     type(i);
-    writers.forEach(function (w, k) { w.classList.toggle("is-on", k === i % 3); });
-    nameEls.forEach(function (n, k) { n.classList.toggle("is-on", k === i); n.classList.toggle("is-done", k < i); });
-    $("#stepNo").textContent = pad(i + 1);
+    panel.innerHTML = panelHTML(i);
+    panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap");
+    var typed = STEPS[i].face === "typed";
+    $("#writers").classList.toggle("is-off", !typed);
+    writers.forEach(function (w, k) { w.classList.toggle("is-on", typed && k === i % 3); });
+    bgEls.forEach(function (n, k) { n.classList.toggle("is-on", k === i); n.classList.toggle("is-done", k < i); });
+    var ch = STEPS[i].ch;
+    stepLinks.forEach(function (a) { a.classList.toggle("is-on", a.textContent === ch); });
+    $("#hudNo").textContent = pad(i + 1); $("#hudName").textContent = STEPS[i].bg.toUpperCase();
   }
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function paint() {
-    var vh = window.innerHeight;
-    var range = built.offsetHeight - vh;
-    var p = range > 0 ? clamp(-built.getBoundingClientRect().top / range, 0, 1) : 0;
-    var pos = p * (N - 1);                       // 0 .. N-1
-    var base = Math.floor(pos), frac = pos - base;
-    // hold on each face, then turn quickly: feels like one turn per scroll
-    var turn = ease(clamp((frac - 0.55) / 0.45, 0, 1));
-    var angle = (base + turn) * 90;
-    cube.style.transform = "rotateX(" + angle.toFixed(2) + "deg)";
-    setStep(Math.min(N - 1, turn > 0.5 ? base + 1 : base));
-    // keep the active name centred
-    var h = nameEls[0] ? nameEls[0].offsetHeight : 80;
-    names.style.transform = "translateY(" + (-(base + turn) * h - h / 2).toFixed(1) + "px)";
+    var vh = window.innerHeight, range = show.offsetHeight - vh;
+    var p = range > 0 ? clamp(-show.getBoundingClientRect().top / range, 0, 1) : 0;
+    var pos = p * (N - 1), base = Math.floor(pos), frac = pos - base;
+    if (base >= N - 1) { base = N - 1; frac = 0; }
+    var turn = ease(clamp((frac - 0.5) / 0.5, 0, 1));          // hold each face, then turn
+    cube.style.transform = "rotateX(" + ((base + turn) * 90).toFixed(2) + "deg) rotateY(" + (-14 + Math.sin((base + turn) * 1.3) * 6).toFixed(2) + "deg)";
+    setStep(turn > 0.5 ? base + 1 : base);
+    var h = bgEls[0] ? bgEls[0].offsetHeight : 120;
+    bg.style.transform = "translateY(" + (-(base + turn) * h - h / 2).toFixed(1) + "px)";
+    $("#hudBar").style.width = (p * 100).toFixed(1) + "%";
+    $("#cue").classList.toggle("is-gone", p > 0.02);
   }
   window.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
   window.addEventListener("resize", paint);
