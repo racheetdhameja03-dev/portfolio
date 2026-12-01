@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="cover.css?v=3">
+<link rel="stylesheet" href="cover.css?v=6">
 </head>
 <body>
 <main class="page" id="page">
@@ -29,54 +29,69 @@
 
   <section class="doors" aria-labelledby="ask">
     <h1 class="ask" id="ask">How much time do you have?</h1>
-    <div class="doors__row">
+    <div class="doors__row" id="doorsRow">
 
-      <a class="door door--short" id="doorShort" href="short/" aria-label="I've got a minute: open the 1-minute portfolio">
-        <svg class="bot bot--watch" viewBox="0 0 300 300" aria-hidden="true">
-          <g class="w-legs">
-            <path d="M128 248 v30 h-14" /><path class="w-tap" d="M172 248 v30 h14" />
+      <!-- door 1: the 1-minute version, guarded by the watch-checker -->
+      <div class="doorbox doorbox--short">
+        <span class="door__sign">1-minute version</span>
+        <a class="door" id="doorShort" href="short/" aria-label="I've got a minute: open the 1-minute portfolio">
+          <span class="door__frame">
+            <span class="door__inside"><span class="door__glow">RD<i class="sq"></i></span></span>
+            <span class="door__panel"><i class="door__inset"></i><i class="door__inset door__inset--b"></i><i class="door__knob"></i></span>
+          </span>
+          <span class="door__label"><b>I've got a minute</b><span>Short · open the door →</span></span>
+        </a>
+        <button class="note" type="button" data-note aria-label="Fun fact about Racheet. Click for another one"></button>
+        <svg class="bot bot--watch" viewBox="0 0 160 190" aria-hidden="true">
+          <g class="b-legs"><path d="M62 160 v16 h-14" /><path class="b-tap" d="M98 160 v16 h14" /></g>
+          <rect class="ink-fill" x="40" y="98" width="80" height="64" rx="20" />
+          <path class="b-arm2" d="M120 114 q18 14 12 34" />
+          <g class="b-arm">
+            <path d="M40 114 q-22 -2 -20 -22 l4 -14" />
+            <circle class="w-watch" cx="25" cy="72" r="10" />
+            <g class="w-hands"><path d="M25 72 v-6 M25 72 h4" class="thin" /></g>
           </g>
-          <rect class="ink-fill" x="96" y="150" width="108" height="100" rx="24" />
-          <path d="M120 190 h60 M120 206 h40" class="thin" />
-          <path class="w-arm-r" d="M204 172 q26 18 30 46" />
-          <g class="w-arm">
-            <path d="M96 172 q-34 10 -40 -14 l10 -26" />
-            <circle class="w-watch" cx="68" cy="124" r="17" />
-            <g class="w-hands"><path d="M68 124 v-10 M68 124 h7" class="thin" /></g>
+          <g class="b-head">
+            <path d="M80 32 v-14" /><circle class="red" cx="80" cy="13" r="6" />
+            <rect class="ink-fill" x="26" y="32" width="108" height="70" rx="28" />
+            <g class="b-eyes"><circle cx="62" cy="64" r="7.5" class="dot" /><circle cx="98" cy="64" r="7.5" class="dot" /><circle cx="64.5" cy="61" r="2.2" class="spark" /><circle cx="100.5" cy="61" r="2.2" class="spark" /></g>
+            <ellipse cx="46" cy="80" rx="7" ry="4" class="blush" /><ellipse cx="114" cy="80" rx="7" ry="4" class="blush" />
+            <path class="b-mouth" d="M70 82 q10 9 20 0" />
           </g>
-          <g class="w-head">
-            <path d="M150 62 v-20" /><circle class="red" cx="150" cy="36" r="7" />
-            <rect class="ink-fill" x="88" y="62" width="124" height="90" rx="30" />
-            <g class="w-eyes"><ellipse cx="124" cy="104" rx="7" ry="9" class="dot" /><ellipse cx="176" cy="104" rx="7" ry="9" class="dot" /></g>
-            <path d="M136 130 q14 -6 28 0" class="thin" />
-            <path d="M112 86 l18 6 M188 86 l-18 6" class="thin" />
-          </g>
-          <path class="w-sweat" d="M218 78 q6 10 0 14 q-6 -4 0 -14z" />
         </svg>
-        <span class="door__label"><b>I've got a minute</b><span>Short · the 1-minute version →</span></span>
-      </a>
+      </div>
 
-      <a class="door door--long" id="doorLong" href="detailed/" aria-label="Show me everything: open the detailed portfolio">
-        <svg class="bot bot--nerd" viewBox="0 0 300 300" aria-hidden="true">
-          <path d="M128 248 v30 h-14 M172 248 v30 h14" />
-          <rect class="ink-fill" x="96" y="150" width="108" height="100" rx="24" />
-          <g class="n-head">
-            <path d="M150 62 v-18" /><path class="bulb" d="M141 34 a9 9 0 1 1 18 0 q0 6 -5 9 h-8 q-5 -3 -5 -9z" />
-            <rect class="ink-fill" x="88" y="62" width="124" height="90" rx="30" />
-            <circle cx="126" cy="106" r="16" class="glass" /><circle cx="174" cy="106" r="16" class="glass" /><path d="M142 106 h16" class="thin" />
-            <g class="n-eyes"><circle cx="128" cy="112" r="4.5" class="dot" /><circle cx="176" cy="112" r="4.5" class="dot" /></g>
-            <path d="M140 136 h20" class="thin" />
+      <!-- door 2: the detailed portfolio, guarded by the nerd -->
+      <div class="doorbox doorbox--long">
+        <span class="door__sign">The full story</span>
+        <a class="door" id="doorLong" href="detailed/" aria-label="Show me everything: open the detailed portfolio">
+          <span class="door__frame">
+            <span class="door__inside"><span class="door__glow">RD<i class="sq"></i></span></span>
+            <span class="door__panel"><i class="door__inset"></i><i class="door__inset door__inset--b"></i><i class="door__knob"></i></span>
+          </span>
+          <span class="door__label"><b>Show me everything</b><span>Detailed · open the door →</span></span>
+        </a>
+        <button class="note note--b" type="button" data-note aria-label="Fun fact about Racheet. Click for another one"></button>
+        <svg class="bot bot--nerd" viewBox="0 0 160 190" aria-hidden="true">
+          <g class="b-legs"><path d="M62 160 v16 h-14 M98 160 v16 h14" /></g>
+          <rect class="ink-fill" x="40" y="98" width="80" height="64" rx="20" />
+          <g class="b-head">
+            <path d="M80 32 v-12" /><path class="bulb" d="M73 12 a7 7 0 1 1 14 0 q0 5 -4 7 h-6 q-4 -2 -4 -7z" />
+            <rect class="ink-fill" x="26" y="32" width="108" height="70" rx="28" />
+            <circle cx="62" cy="64" r="13" class="glass" /><circle cx="98" cy="64" r="13" class="glass" /><path d="M75 64 h10" class="thin" />
+            <g class="b-eyes"><circle cx="62" cy="66" r="4.5" class="dot" /><circle cx="98" cy="66" r="4.5" class="dot" /></g>
+            <ellipse cx="42" cy="84" rx="6" ry="3.5" class="blush" /><ellipse cx="118" cy="84" rx="6" ry="3.5" class="blush" />
+            <path class="b-mouth" d="M72 86 q8 6 16 0" />
           </g>
-          <g class="n-book">
-            <path class="page" d="M150 176 q-30 -12 -64 -4 v62 q34 -8 64 4z" />
-            <path class="page" d="M150 176 q30 -12 64 -4 v62 q-34 -8 -64 4z" />
-            <path d="M98 186 h38 M98 198 h34 M98 210 h38 M164 186 h38 M168 198 h34 M164 210 h30" class="thin lines" />
-            <path class="n-flip page" d="M150 176 q30 -12 64 -4 v62 q-34 -8 -64 4z" />
+          <g class="b-book">
+            <path class="page" d="M80 120 q-22 -9 -46 -3 v40 q24 -6 46 3z" />
+            <path class="page" d="M80 120 q22 -9 46 -3 v40 q-24 -6 -46 3z" />
+            <path d="M42 128 h28 M42 137 h24 M42 146 h28 M90 128 h28 M94 137 h24 M90 146 h22" class="thin" />
+            <path class="n-flip page" d="M80 120 q22 -9 46 -3 v40 q-24 -6 -46 3z" />
           </g>
-          <path d="M96 184 q-12 10 -8 30 M204 184 q12 10 8 30" />
+          <path class="b-arm2" d="M40 116 q-10 10 -4 22 M120 116 q10 10 4 22" />
         </svg>
-        <span class="door__label"><b>Show me everything</b><span>Detailed · the full story →</span></span>
-      </a>
+      </div>
     </div>
   </section>
 
@@ -93,16 +108,12 @@
 
   <footer class="foot">
     <span>Little bots are writing Racheet's record. Pick a door when you're ready.</span>
-    <span class="foot__legal">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. The other bots are original drawings, not official logos.</span>
+    <span class="foot__legal">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. The other bots are original drawings inspired by AI tools and Reddit, not their official logos.</span>
   </footer>
 </main>
 
-<div class="warp" id="warp" aria-hidden="true">
-  <div class="warp__clock"><i class="warp__h"></i><i class="warp__m"></i></div>
-  <b class="warp__txt">ONE MINUTE.</b>
-</div>
-<div class="slam" id="slam" aria-hidden="true"></div>
+<div class="through" id="through" aria-hidden="true"></div>
 
-<script src="cover.js?v=3" defer></script>
+<script src="cover.js?v=5" defer></script>
 </body>
 </html>

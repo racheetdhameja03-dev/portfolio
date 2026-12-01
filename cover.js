@@ -54,7 +54,9 @@
   var WRITERS = [
     { tag: "android", svg: '<svg viewBox="0 0 46 58"><g fill="#3DDC84"><path d="M8 21a15 15 0 0 1 30 0z"/><rect x="8" y="23" width="30" height="21" rx="4"/><rect x="1" y="23" width="5.5" height="16" rx="2.75"/><rect x="39.5" y="23" width="5.5" height="16" rx="2.75"/><rect x="14" y="40" width="6" height="12" rx="3"/><rect x="26" y="40" width="6" height="12" rx="3"/></g><path d="M13 8l3 5M33 8l-3 5" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="15" r="1.8" fill="#fff"/><circle cx="29" cy="15" r="1.8" fill="#fff"/>' + PEN + '</svg>' },
     { tag: "gemini-ish", svg: '<svg viewBox="0 0 46 58"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F7DF7"/><stop offset="1" stop-color="#B07CF6"/></linearGradient></defs><path d="M23 2 C25 18 30 23 44 25 C30 27 25 32 23 48 C21 32 16 27 2 25 C16 23 21 18 23 2z" fill="url(#gg)"/><circle cx="19" cy="24" r="2.2" fill="#fff"/><circle cx="27" cy="24" r="2.2" fill="#fff"/><path d="M19.5 30q3.5 3 7 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18 46v8M28 46v8" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' },
-    { tag: "gpt-ish", svg: '<svg viewBox="0 0 46 58"><circle cx="23" cy="24" r="20" fill="#15141A"/><path d="M15 31c-4-6 1-14 8-13s10 9 5 13-11 0-9-5 8-5 9-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17" cy="15" r="1.9" fill="#fff"/><circle cx="29" cy="15" r="1.9" fill="#fff"/><path d="M17 43v11M29 43v11" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' }
+    { tag: "gpt-ish", svg: '<svg viewBox="0 0 46 58"><circle cx="23" cy="24" r="20" fill="#15141A"/><path d="M15 31c-4-6 1-14 8-13s10 9 5 13-11 0-9-5 8-5 9-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17" cy="15" r="1.9" fill="#fff"/><circle cx="29" cy="15" r="1.9" fill="#fff"/><path d="M17 43v11M29 43v11" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' },
+    { tag: "claude-ish", svg: '<svg viewBox="0 0 46 58"><g stroke="#D97757" stroke-width="3.2" stroke-linecap="round"><path d="M23 2v8M23 38v8M3 24h8M35 24h8M9 10l5 5M32 33l5 5M37 10l-5 5M14 33l-5 5"/></g><circle cx="23" cy="24" r="12" fill="#D97757"/><circle cx="19" cy="22" r="2" fill="#fff"/><circle cx="27" cy="22" r="2" fill="#fff"/><path d="M19.5 28q3.5 3 7 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18 45v9M28 45v9" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' },
+    { tag: "reddit-ish", svg: '<svg viewBox="0 0 46 58"><path d="M23 12 L27 3" stroke="#15141A" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="3" r="3" fill="#FF4500"/><ellipse cx="23" cy="26" rx="19" ry="14" fill="#FF4500"/><circle cx="6" cy="17" r="4" fill="#FF4500"/><circle cx="40" cy="17" r="4" fill="#FF4500"/><ellipse cx="17" cy="24" rx="3" ry="3.4" fill="#fff"/><ellipse cx="29" cy="24" rx="3" ry="3.4" fill="#fff"/><path d="M17 31q6 4 12 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17 40v14M29 40v14" stroke="#15141A" stroke-width="2.6" stroke-linecap="round"/>' + PEN + '</svg>' }
   ];
   var TIP = { x: 53, y: 56 };   // pen tip inside the 46x58 writer box (scaled below)
 
@@ -206,7 +208,9 @@
   function parkBots() {
     var row = rel($(".doors__row")), ask = rel($(".ask"));
     // resting spots: peeking over the door frames and from the gap between the doors
-    var spots = [[row.l + 30, row.b + 2], [(row.l + row.r) / 2 + 26, (row.t + row.b) / 2 + 24], [row.r + 4, row.t + 70]];
+    var signs = document.querySelectorAll(".door__sign"), s1 = rel(signs[0]), s2 = rel(signs[1]);
+    var mid = (row.l + row.r) / 2;
+    var spots = [[s1.l - 70, s1.t + 30], [s2.r + 52, s2.t + 4], [mid + 26, row.b - 6], [mid + 26, row.t + 70], [mid + 26, (row.t + row.b) / 2 + 30]];
     bots.forEach(function (b, i) {
       b.el.classList.add("is-idle");
       if (reduce) { place(b, spots[i][0], spots[i][1]); return; }
@@ -276,28 +280,78 @@
   });
 
   /* ---------- the doors ---------- */
+  var watchBot = $(".bot--watch"), nerdBot = $(".bot--nerd"), busy = false;
+
+  // the bots' eyes follow your cursor; come close and they look up and smile
+  if (!reduce) window.addEventListener("mousemove", function (e) {
+    if (busy) return;
+    [watchBot, nerdBot].forEach(function (b) {
+      var r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
+      b.style.setProperty("--ex", (dx / d * Math.min(5, d / 40)).toFixed(2) + "px");
+      b.style.setProperty("--ey", (dy / d * Math.min(4, d / 50)).toFixed(2) + "px");
+      b.classList.toggle("is-attn", d < 300);
+    });
+  }, { passive: true });
+
   function hijack(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0); }
+  function walkThrough(door, bot, bookAside) {
+    busy = true;
+    var href = door.href, box = door.closest(".doorbox");
+    bot.style.setProperty("--ex", "0px"); bot.style.setProperty("--ey", "1px");
+    bot.classList.add("is-look");                                   // looks at you (and puts the book aside)
+    var lookMs = bookAside ? 650 : 450;
+    setTimeout(function () { bot.classList.add("is-jump"); }, lookMs);              // hops to the door
+    setTimeout(function () { door.classList.add("is-open"); var n = $(".note", box); if (n) n.style.opacity = "0"; }, lookMs + 380); // door swings open
+    setTimeout(function () {                                         // zoom through the doorway
+      var p = page.getBoundingClientRect(), r = $(".door__inside", door).getBoundingClientRect();
+      page.style.transformOrigin = (r.left - p.left + r.width / 2) + "px " + (r.top - p.top + r.height / 2) + "px";
+      page.classList.add("is-through"); $("#through").classList.add("is-on");
+    }, lookMs + 950);
+    setTimeout(function () { location.href = href; }, lookMs + 1950);
+  }
   $("#doorShort").addEventListener("click", function (e) {
-    if (reduce || !hijack(e)) return;
-    e.preventDefault();
-    var door = this, href = this.href, warp = $("#warp");
-    door.classList.add("is-go");
-    var w = $(".w-watch", door).getBoundingClientRect();
-    warp.style.setProperty("--x", (w.left + w.width / 2) + "px");
-    warp.style.setProperty("--y", (w.top + w.height / 2) + "px");
-    setTimeout(function () { warp.classList.add("is-on"); }, 260);
-    setTimeout(function () { location.href = href; }, 1250);
+    if (reduce || busy || !hijack(e)) return;
+    e.preventDefault(); walkThrough(this, watchBot, false);
   });
   $("#doorLong").addEventListener("click", function (e) {
-    if (reduce || !hijack(e)) return;
-    e.preventDefault();
-    var door = this, href = this.href;
-    door.classList.add("is-go");
-    setTimeout(function () { page.classList.add("is-shake"); $("#slam").classList.add("is-on"); }, 380);
-    setTimeout(function () { location.href = href; }, 900);
+    if (reduce || busy || !hijack(e)) return;
+    e.preventDefault(); walkThrough(this, nerdBot, true);
   });
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
-    document.querySelectorAll(".is-go, .is-on, .is-shake").forEach(function (x) { x.classList.remove("is-go", "is-on", "is-shake"); });
+    busy = false; page.classList.remove("is-through"); page.style.transformOrigin = "";
+    document.querySelectorAll(".is-open, .is-on, .is-look, .is-jump").forEach(function (x) { x.classList.remove("is-open", "is-on", "is-look", "is-jump"); });
+    document.querySelectorAll(".note").forEach(function (n) { n.style.opacity = ""; });
+  });
+
+  /* ---------- fun facts on the doors (a new pair every visit) ---------- */
+  var FACTS = [
+    "Head of Equity at the debating society: 15+ tournaments",
+    "Mentored 30+ junior debaters",
+    "Content co-head of the quiz society",
+    "Class Rep for about 60 MBA classmates",
+    "No CS degree. I learned to build by working with AI",
+    "This whole site was built with Claude",
+    "Reviewed 1,100+ bank guarantees as an intern",
+    "BBA in Banking & Insurance, CGPA 8.89",
+    "PR Cell + Intuito Digital Club at NMIMS",
+    "Bengaluru-based, open to automation projects",
+    "Named Tr[AI]lblazer of the Year 2026"
+  ];
+  var shown = [];
+  function pickFact() {
+    if (shown.length >= FACTS.length) shown = [];
+    var i; do { i = Math.floor(Math.random() * FACTS.length); } while (shown.indexOf(i) >= 0);
+    shown.push(i); return i;
+  }
+  document.querySelectorAll("[data-note]").forEach(function (n) {
+    function fill() {
+      var i = pickFact();
+      n.innerHTML = "<b>Fun fact #" + (i + 1) + "</b>" + html(FACTS[i]);
+      n.classList.remove("is-new"); void n.offsetWidth; n.classList.add("is-new");
+    }
+    fill();
+    n.addEventListener("click", fill);
   });
 })();
