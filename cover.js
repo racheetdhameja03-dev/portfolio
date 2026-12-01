@@ -35,7 +35,9 @@
     { t: "Debating · Head of Equity" },
     { t: "Excel task: 10–12 min → *30–45 sec*" },
     { t: "4 checks a day, every record", u: "ink" },
-    { t: "Concept → requirements → *LIVE*" }
+    { t: "Concept → requirements → *LIVE*" },
+    { t: "coffee lover ☕" },
+    { t: "types at *90 WPM*" }
   ];
 
   /* little sketches the bots draw in the gaps (viewBox 0 0 60 40) */
@@ -337,7 +339,17 @@
     "BBA in Banking & Insurance, CGPA 8.89",
     "PR Cell + Intuito Digital Club at NMIMS",
     "Bengaluru-based, open to automation projects",
-    "Named Tr[AI]lblazer of the Year 2026"
+    "Named Tr[AI]lblazer of the Year 2026",
+    "I love reading",
+    "Cycling, and short trips to nearby places on my bike",
+    "I can happily spend a while just watching the sky",
+    "I used to donate food in Delhi in my free time",
+    "I love exploring temples and historical places",
+    "Driving is fun. So is trying new cuisines",
+    "Coffee is the one thing I absolutely adore ☕",
+    "I build random automations just for fun",
+    "I love testing new AI pilots and features the moment I find them",
+    "Typing speed: 90 WPM, and I'm working on more"
   ];
   var shown = [];
   function pickFact() {
