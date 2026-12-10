@@ -22,7 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="cover.css?v=7">
+<script>try{if(localStorage.getItem("rd-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="stylesheet" href="cover.css?v=8">
 </head>
 <body>
 <main class="page" id="page">
@@ -35,7 +36,7 @@
   </header>
 
   <!-- The notebook page the bots write on. Lines are placed around the two doors by cover.js. -->
-  <div class="canvas" id="canvas" aria-hidden="true"></div>
+  <div class="canvas" id="canvas"></div>
 
   <section class="doors" aria-labelledby="ask">
     <h1 class="ask" id="ask">How much time do you have?</h1>
@@ -117,13 +118,13 @@
   </ul>
 
   <footer class="foot">
-    <span>Little bots are writing Racheet's record. Pick a door when you're ready.</span>
+    <span>Little bots are writing Racheet's record. Pick a door when you're ready. <small class="psst">(psst: tap the doodles)</small></span>
     <span class="foot__legal">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. The other bots are original drawings inspired by AI tools and Reddit, not their official logos.</span>
   </footer>
 </main>
 
 <div class="through" id="through" aria-hidden="true"></div>
 
-<script src="cover.js?v=7" defer></script>
+<script src="cover.js?v=8" defer></script>
 </body>
 </html>

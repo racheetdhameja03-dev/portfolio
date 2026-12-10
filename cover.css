@@ -203,3 +203,32 @@ a { color: inherit; }
   .door__label b { font-size: 13px; }
   .bot { width: 60px; } .bot--watch { left: -44px; } .bot--nerd { right: -44px; }
 }
+
+/* ---------- clickable doodles ---------- */
+.ink--act { pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; border-radius: 6px; }
+.ink--act::before { content: ""; position: absolute; inset: -8px; }               /* bigger tap target */
+.ink--act svg { transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { .ink--act:hover svg { transform: rotate(-8deg) scale(1.12); } }
+.ink--act:active svg { transform: scale(.94); transition-duration: .1s; }
+.ink--act.is-away { visibility: hidden; }
+.psst { font: 500 11px/1 var(--mono); color: var(--ink-soft); white-space: nowrap; }
+.fx { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.fly, .star { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.fly svg, .star svg { display: block; }
+.sky { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+.hi { position: absolute; margin-top: -8px; padding: 5px 10px 4px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--red); font: 700 16px/1 var(--hand); color: var(--ink); white-space: nowrap; }
+.hi::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 9px; height: 9px; background: inherit; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+.door.is-peek .door__panel { transform: rotateY(-72deg); }
+@media (max-width: 760px) { .hi { font-size: 13px; padding: 4px 7px 3px; } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- dark mode (the sun doodle) ---------- */
+:root[data-theme="dark"] { --paper: #111118; --ink: #ECEBF3; --ink-soft: #A3A2B2; --rule: rgba(150, 170, 255, .12); --margin: rgba(255, 90, 102, .38); --red: #FF5A66; color-scheme: dark; }
+[data-theme="dark"] .bot .ink-fill, [data-theme="dark"] .bot .page, [data-theme="dark"] .bot .w-watch, [data-theme="dark"] .bot .spark { fill: #1C1C26; }
+[data-theme="dark"] .door__panel, [data-theme="dark"] .top__link, [data-theme="dark"] .hi { background: #1C1C26; }
+[data-theme="dark"] .door__frame { background: #050508; }
+[data-theme="dark"] .top__link svg { stroke: #6FB1FF; }
+[data-theme="dark"] .top__link--fin svg { stroke: #8FD3B5; }
+[data-theme="dark"] .note { color: #15141A; }
+[data-theme="dark"] .note b { color: #E8323F; }
+[data-theme="dark"] .writer svg { filter: drop-shadow(0 0 1.2px rgba(236, 235, 243, .7)); }

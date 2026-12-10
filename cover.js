@@ -42,14 +42,16 @@
 
   /* little sketches the bots draw in the gaps (viewBox 0 0 60 40) */
   var DOODLES = [
-    { d: "M30 3 L36 15 L50 17 L40 26 L42 39 L30 32 L18 39 L20 26 L10 17 L24 15 Z", red: true },
+    { d: "M30 3 L36 15 L50 17 L40 26 L42 39 L30 32 L18 39 L20 26 L10 17 L24 15 Z", red: true, act: "stars" },
     { d: "M6 36 H56 M12 36 V26 M24 36 V16 M36 36 V22 M48 36 V6 M44 10 L48 5 L52 10", red: false },
     { d: "M8 8 h12 v12 h-12z M11 14 l3 3 l6 -8 M26 14 H54 M8 26 h12 v12 h-12z M11 32 l3 3 l6 -8 M26 32 H50", red: false },
     { d: "M30 6 a12 12 0 0 1 7 22 v5 h-14 v-5 a12 12 0 0 1 7 -22 M25 37 h10 M30 0 v-2 M14 8 l-3 -3 M46 8 l3 -3", red: false },
-    { d: "M4 28 C 16 2, 34 46, 50 14 M42 12 L51 13 L50 22", red: true },
-    { d: "M30 10 a10 10 0 1 1 -0.1 0 M30 2 v6 M30 32 v6 M12 20 h6 M42 20 h6 M17 8 l4 4 M39 28 l4 4 M43 8 l-4 4 M21 28 l-4 4", red: false },
-    { d: "M10 22 C 10 8, 28 8, 30 18 C 32 8, 50 8, 50 22 C 50 32, 30 40, 30 40 C 30 40, 10 32, 10 22 Z", red: true }
+    { d: "M4 28 C 16 2, 34 46, 50 14 M42 12 L51 13 L50 22", red: true, act: "fly" },
+    { d: "M30 10 a10 10 0 1 1 -0.1 0 M30 2 v6 M30 32 v6 M12 20 h6 M42 20 h6 M17 8 l4 4 M39 28 l4 4 M43 8 l-4 4 M21 28 l-4 4", red: false, act: "dark" },
+    { d: "M10 22 C 10 8, 28 8, 30 18 C 32 8, 50 8, 50 22 C 50 32, 30 40, 30 40 C 30 40, 10 32, 10 22 Z", red: true, act: "hi" }
   ];
+  var ACT_LABEL = { stars: "Make it rain stars", fly: "Send the arrow through the doors", hi: "Make the bots say hi", dark: "Switch to dark mode" };
+  var SUN = DOODLES[5].d, MOON = "M35 7 A14 14 0 1 0 47 27 A11 11 0 0 1 35 7 Z M51 5 v6 M48 8 h6 M12 28 v4 M10 30 h4";
 
   /* The writers. Android robot: Google, CC BY 3.0. The other two are original drawings. */
   var PEN = '<path d="M41 40 L52 54" stroke="#15141A" stroke-width="3.2" stroke-linecap="round"/><path d="M50.5 51.5 L53 56 L48.5 54z" fill="#15141A"/>';
@@ -167,24 +169,47 @@
     });
     // doodles fill some of the remaining gaps
     var dw = Math.round(fs * 2.4), dh = Math.round(dw * 0.66);
-    DOODLES.forEach(function (dd) {
+    // the clickable doodles claim their spots first; on a cramped page they may squeeze into a tighter gap
+    DOODLES.filter(function (d) { return d.act; }).concat(DOODLES.filter(function (d) { return !d.act; })).forEach(function (dd) {
       var list = spots();
       for (var s = 0; s < list.length; s++) {
         var sp = list[s];
-        if (sp.b - sp.a < dw + pad) continue;
+        if (sp.b - sp.a < dw + (dd.act ? 4 : pad)) continue;
         var x = sp.a + R() * (sp.b - sp.a - dw);
         take(sp.r, x, x + dw);
         placed.push({ doodle: dd, line: { t: "" }, x: x, y: rows[sp.r].y, w: dw, h: dh, fs: fs, rot: (R() - 0.5) * 16 });
         return;
       }
     });
+    // a clickable doodle that found no gap goes in the notebook margin, left of the red line
+    var mBase = xMin - 62, mW = Math.min(dw, W < 500 ? 34 : 42), mH = Math.round(mW * 0.66), mUsed = [];
+    var mBlocks = Array.prototype.map.call(document.querySelectorAll(".doorbox, .bot, .ask, .note"), function (el) { var b = rel(el); return { l: b.l - 4, r: b.r + 4, t: b.t - 4, b: b.b + 4 }; });
+    DOODLES.filter(function (d) { return d.act && !placed.some(function (p) { return p.doodle === d; }); }).forEach(function (dd) {
+      var order = rows.map(function (_, i) { return i; });
+      for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+      for (var side = 0; side < 2; side++) {          // left margin first, then the right edge
+        for (var q = 0; q < order.length; q++) {
+          var r = order[q], y = rows[r].y, top = y - mH, x = side ? W - mW - 4 : mBase - 10;
+          if (mUsed.indexOf(side + ":" + r) >= 0) continue;
+          if (side && !rows[r].segs.some(function (sg) { return sg[0] <= x && sg[1] >= xMax - 1; })) continue;   // right edge on this line is taken by writing
+          if (mBlocks.some(function (bl) { return !(y + 6 < bl.t || top > bl.b || x + mW < bl.l || x > bl.r); })) continue;
+          mUsed.push(side + ":" + r);
+          placed.push({ doodle: dd, line: { t: "" }, x: x, y: y, w: mW, h: mH, fs: fs, rot: (R() - 0.5) * 12 });
+          return;
+        }
+      }
+    });
     placed = notes.concat(placed);
     placed.forEach(function (p) {
-      var el = document.createElement("span");
-      el.className = "ink" + (p.note ? " ink--note" : "");
+      var act = p.doodle && p.doodle.act;
+      var el = document.createElement(act ? "button" : "span");
+      el.className = "ink" + (p.note ? " ink--note" : "") + (act ? " ink--act" : "");
+      if (act) { el.type = "button"; el.setAttribute("data-act", act); el.setAttribute("aria-label", ACT_LABEL[act]); }
+      else el.setAttribute("aria-hidden", "true");
       if (p.doodle) {
         el.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + (p.y - p.h + 4).toFixed(1) + "px;width:" + p.w + "px;height:" + p.h + "px;transform:rotate(" + p.rot.toFixed(1) + "deg)";
-        el.innerHTML = '<svg class="doodle' + (p.doodle.red ? " doodle--red" : "") + '" viewBox="0 0 60 40" width="' + p.w + '" height="' + p.h + '"><path d="' + p.doodle.d + '"/></svg>';
+        el.innerHTML = '<svg class="doodle' + (p.doodle.red ? " doodle--red" : "") + '" viewBox="0 0 60 40" width="' + p.w + '" height="' + p.h + '"><path d="' + (act === "dark" && isDark() ? MOON : p.doodle.d) + '"/></svg>';
+        if (act === "dark") labelSun(el);
         canvas.appendChild(el); p.el = el; p.line = { t: "doodle" };
         return;
       }
@@ -365,5 +390,141 @@
     }
     fill();
     n.addEventListener("click", fill);
+  });
+  /* ---------- doodles that do things: sun = dark mode, star = falling stars, heart = bots say hi, arrow = flies through the doors ---------- */
+  var EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)", EASE_IO = "cubic-bezier(0.77, 0, 0.175, 1)";
+  var fx = document.createElement("div"); fx.className = "fx"; fx.setAttribute("aria-hidden", "true"); page.appendChild(fx);
+  var sky = null;
+  function isDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+  function labelSun(b) {
+    b.setAttribute("aria-label", isDark() ? "Switch back to light mode" : "Switch to dark mode");
+    b.setAttribute("aria-pressed", isDark() ? "true" : "false");
+  }
+
+  // sun: dark mode, revealed as a circle growing out of the sun
+  function setTheme(btn) {
+    var dark = !isDark(), r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    function apply() {
+      if (dark) document.documentElement.setAttribute("data-theme", "dark"); else document.documentElement.removeAttribute("data-theme");
+      store("rd-theme", dark ? "dark" : "light");
+      document.querySelectorAll('[data-act="dark"]').forEach(function (b) { $("path", b).setAttribute("d", dark ? MOON : SUN); labelSun(b); });
+    }
+    if (reduce || !document.startViewTransition) { apply(); return; }
+    var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+        { duration: 650, easing: EASE_OUT, pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () {});
+  }
+
+  // star: a shower of little stars
+  var STAR = "M12 1.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1-6.3-3.6-6.3 3.6 1.5-7.1-5.4-4.9 7.2-.8z";
+  var STAR_COLORS = ["#FFD43B", "#E8323F", "#B07CF6", "#3DDC84", "#4F7DF7", "#FF9EBB"];
+  var starsLive = 0;
+  function starfall(btn) {
+    if (!reduce) $("svg", btn).animate([{ transform: "rotate(0) scale(1)" }, { transform: "rotate(144deg) scale(1.25)", offset: .6 }, { transform: "rotate(216deg) scale(1)" }], { duration: 500, easing: EASE_OUT });
+    if (!sky) { sky = document.createElement("div"); sky.className = "sky"; sky.setAttribute("aria-hidden", "true"); document.body.appendChild(sky); }
+    var n = reduce ? 12 : 34, W = innerWidth, H = innerHeight;
+    for (var i = 0; i < n && starsLive < 100; i++) {
+      starsLive++;
+      var size = Math.round(10 + Math.random() * 16), x = Math.random() * (W - size), el = document.createElement("span"), a;
+      el.className = "star";
+      el.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '"><path d="' + STAR + '" fill="' + STAR_COLORS[i % STAR_COLORS.length] + '"/></svg>';
+      sky.appendChild(el);
+      if (reduce) {   // gentle twinkles in place, no movement
+        var y = Math.random() * H * .85, at = "translate(" + x.toFixed(0) + "px," + y.toFixed(0) + "px)";
+        a = el.animate([{ transform: at, opacity: 0 }, { transform: at, opacity: 1, offset: .3 }, { transform: at, opacity: 0 }], { duration: 1600, delay: i * 60, fill: "both" });
+      } else {
+        var sway = (Math.random() < .5 ? -1 : 1) * (18 + Math.random() * 40), spin = (Math.random() < .5 ? -1 : 1) * (180 + Math.random() * 360);
+        a = el.animate([
+          { transform: "translate(" + x.toFixed(0) + "px,-40px) rotate(0deg)", opacity: 0 },
+          { transform: "translate(" + (x + sway * .5).toFixed(0) + "px," + (H * .12).toFixed(0) + "px) rotate(" + (spin * .12).toFixed(0) + "deg)", opacity: 1, offset: .1 },
+          { transform: "translate(" + (x + sway).toFixed(0) + "px," + (H * .5).toFixed(0) + "px) rotate(" + (spin * .5).toFixed(0) + "deg)", opacity: 1, offset: .5 },
+          { transform: "translate(" + (x - sway * .3).toFixed(0) + "px," + (H + 40).toFixed(0) + "px) rotate(" + spin.toFixed(0) + "deg)", opacity: .85 }
+        ], { duration: 2600 + Math.random() * 1800, delay: i * 55 + Math.random() * 300, easing: "linear", fill: "both" });
+      }
+      a.onfinish = (function (el) { return function () { el.remove(); starsLive--; }; })(el);
+    }
+  }
+
+  // heart: every bot hops and says hi
+  var HI = ["hi!", "hey 👋", "hello!", "hiii", "yo!", "heyy", "hi :)"], hiBusy = false;
+  function sayHi(btn) {
+    if (!reduce) $("svg", btn).animate([{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: .3 }, { transform: "scale(.92)", offset: .6 }, { transform: "scale(1)" }], { duration: 420, easing: EASE_OUT });
+    if (hiBusy) return; hiBusy = true;
+    var who = bots.map(function (b) { return { box: b.el, hop: $("svg", b.el) }; })
+      .concat([watchBot, nerdBot].map(function (b) { return { box: b, hop: b }; }));
+    who.forEach(function (w, i) {
+      setTimeout(function () {
+        var r = rel(w.box), b = document.createElement("span");
+        b.className = "hi"; b.textContent = HI[i % HI.length];
+        b.style.left = ((r.l + r.r) / 2).toFixed(1) + "px"; b.style.top = r.t.toFixed(1) + "px";
+        fx.appendChild(b);
+        b.animate([{ opacity: 0, transform: "translate(-50%,-100%) translateY(6px) scale(.9)" }, { opacity: 1, transform: "translate(-50%,-100%) scale(1)" }],
+          { duration: reduce ? 150 : 260, easing: EASE_OUT, fill: "both" });
+        if (!reduce) w.hop.animate([{ transform: "translateY(0)" }, { transform: "translateY(-12px) rotate(-6deg)", offset: .35 }, { transform: "translateY(0) rotate(5deg)", offset: .7 }, { transform: "translateY(0)" }],
+          { duration: 560, easing: "ease-in-out" });
+        setTimeout(function () {
+          b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: EASE_OUT, fill: "forwards" }).onfinish = function () { b.remove(); };
+        }, 1900 - i * 60);
+      }, i * 70);
+    });
+    setTimeout(function () { hiBusy = false; }, 2400);
+  }
+
+  // arrow: flies into the 1-minute door, comes out of the full-story door and leaves the page
+  var flyBusy = false;
+  function bez(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+  function dbez(a, b, c, d, t) { var u = 1 - t; return 3 * u * u * (b - a) + 6 * u * t * (c - b) + 3 * t * t * (d - c); }
+  function frames(P, w, h, look) {
+    var out = [];
+    for (var i = 0; i <= 48; i++) {
+      var t = i / 48, x = bez(P[0].x, P[1].x, P[2].x, P[3].x, t), y = bez(P[0].y, P[1].y, P[2].y, P[3].y, t);
+      var dx = dbez(P[0].x, P[1].x, P[2].x, P[3].x, t), dy = dbez(P[0].y, P[1].y, P[2].y, P[3].y, t), len = Math.hypot(dx, dy) || 1;
+      var wob = Math.sin(t * Math.PI * 5) * 7;                    // a little squiggle in the flight
+      x += -dy / len * wob; y += dx / len * wob;
+      var k = look(t), ang = Math.atan2(dy, dx) * 180 / Math.PI + 39;   // the drawn arrow points about 39deg above horizontal
+      out.push({ transform: "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg) scale(" + k.s.toFixed(3) + ")", opacity: k.o });
+    }
+    return out;
+  }
+  function fly(btn) {
+    if (flyBusy) return; flyBusy = true;
+    if (reduce) { btn.animate([{ opacity: 1 }, { opacity: 0, offset: .3 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 1200 }).onfinish = function () { flyBusy = false; }; return; }
+    var r = rel(btn), w = btn.offsetWidth, h = btn.offsetHeight;
+    var d1 = rel($("#doorShort .door__inside")), d2 = rel($("#doorLong .door__inside"));
+    var S = { x: (r.l + r.r) / 2, y: (r.t + r.b) / 2 }, A = { x: (d1.l + d1.r) / 2, y: d1.t + (d1.b - d1.t) * .55 }, B = { x: (d2.l + d2.r) / 2, y: d2.t + (d2.b - d2.t) * .55 };
+    var E = { x: page.clientWidth + w + 40, y: Math.max(60, B.y - 160) };
+    var lift = Math.max(40, Math.min(S.y, A.y) - 140);
+    var c = document.createElement("span"); c.className = "fly"; c.style.width = w + "px"; c.style.height = h + "px";
+    c.innerHTML = $("svg", btn).outerHTML; fx.appendChild(c);
+    btn.classList.add("is-away");
+    var legA = frames([S, { x: S.x + (A.x - S.x) * .25, y: lift }, { x: A.x + (S.x < A.x ? -90 : 90), y: A.y - 150 }, A], w, h,
+      function (t) { return { s: t < .7 ? 1 : 1 - (t - .7) / .3 * .7, o: t < .82 ? 1 : 1 - (t - .82) / .18 }; });
+    var legB = frames([B, { x: B.x + 70, y: B.y + 110 }, { x: E.x - 260, y: E.y + 160 }, E], w, h,
+      function (t) { return { s: t > .3 ? 1 : .3 + t / .3 * .7, o: t > .14 ? 1 : t / .14 }; });
+    var doorA = $("#doorShort"), doorB = $("#doorLong");
+    setTimeout(function () { doorA.classList.add("is-peek"); }, 650);
+    c.animate(legA, { duration: 1300, easing: EASE_IO, fill: "forwards" }).onfinish = function () {
+      setTimeout(function () { doorA.classList.remove("is-peek"); doorB.classList.add("is-peek"); }, 250);
+      setTimeout(function () {
+        setTimeout(function () { doorB.classList.remove("is-peek"); }, 750);
+        c.animate(legB, { duration: 1400, easing: EASE_IO, fill: "forwards" }).onfinish = function () {
+          c.remove();
+          setTimeout(function () {   // the arrow gets drawn back in its spot
+            btn.classList.remove("is-away");
+            btn.animate([{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)" }], { duration: 700, easing: "linear" });
+            flyBusy = false;
+          }, 400);
+        };
+      }, 800);
+    };
+  }
+
+  var ACTS = { dark: setTheme, stars: starfall, hi: sayHi, fly: fly };
+  canvas.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (b && ACTS[b.getAttribute("data-act")]) ACTS[b.getAttribute("data-act")](b);
   });
 })();
