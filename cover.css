@@ -232,3 +232,23 @@ a { color: inherit; }
 [data-theme="dark"] .note { color: #15141A; }
 [data-theme="dark"] .note b { color: #E8323F; }
 [data-theme="dark"] .writer svg { filter: drop-shadow(0 0 1.2px rgba(236, 235, 243, .7)); }
+
+/* the doors section spans the full width; let clicks fall through it to the doodles */
+.doors { pointer-events: none; }
+.doors .door, .doors .note { pointer-events: auto; }
+
+/* chart: growth line */
+.trend { position: absolute; inset: 0; pointer-events: none; }
+.trend svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.trend__line, .trend__head { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.trend text { font: 700 26px var(--hand); fill: var(--red); transform-box: fill-box; transform-origin: center; }
+.trend text.big { font-size: 46px; }
+/* checklist: ticks + stamp */
+.tick { position: absolute; pointer-events: none; }
+.tick path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30px; }
+.stamp { position: absolute; padding: 7px 14px 5px; border: 3px solid var(--red); border-radius: 6px; background: var(--paper); color: var(--red); font: 900 22px/1 var(--display); letter-spacing: .06em; white-space: nowrap; }
+/* bulb: torch */
+.torch { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0 90px, rgba(6, 6, 12, .6) 125px, rgba(6, 6, 12, .96) 210px); }
+.torch__hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font: 700 18px/1 var(--hand); color: #FFF3B0; white-space: nowrap; }
+.ink--act.is-lit path { fill: #FFD43B; }
+@media (max-width: 760px) { .trend text.big { font-size: 32px; } .trend text { font-size: 20px; } .stamp { font-size: 16px; } .torch__hint { font-size: 15px; } }

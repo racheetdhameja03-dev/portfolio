@@ -43,14 +43,16 @@
   /* little sketches the bots draw in the gaps (viewBox 0 0 60 40) */
   var DOODLES = [
     { d: "M30 3 L36 15 L50 17 L40 26 L42 39 L30 32 L18 39 L20 26 L10 17 L24 15 Z", red: true, act: "stars" },
-    { d: "M6 36 H56 M12 36 V26 M24 36 V16 M36 36 V22 M48 36 V6 M44 10 L48 5 L52 10", red: false },
-    { d: "M8 8 h12 v12 h-12z M11 14 l3 3 l6 -8 M26 14 H54 M8 26 h12 v12 h-12z M11 32 l3 3 l6 -8 M26 32 H50", red: false },
-    { d: "M30 6 a12 12 0 0 1 7 22 v5 h-14 v-5 a12 12 0 0 1 7 -22 M25 37 h10 M30 0 v-2 M14 8 l-3 -3 M46 8 l3 -3", red: false },
+    { d: "M6 36 H56 M12 36 V26 M24 36 V16 M36 36 V22 M48 36 V6 M44 10 L48 5 L52 10", red: false, act: "chart" },
+    { d: "M8 8 h12 v12 h-12z M11 14 l3 3 l6 -8 M26 14 H54 M8 26 h12 v12 h-12z M11 32 l3 3 l6 -8 M26 32 H50", red: false, act: "tick" },
+    { d: "M30 6 a12 12 0 0 1 7 22 v5 h-14 v-5 a12 12 0 0 1 7 -22 M25 37 h10 M30 0 v-2 M14 8 l-3 -3 M46 8 l3 -3", red: false, act: "bulb" },
     { d: "M4 28 C 16 2, 34 46, 50 14 M42 12 L51 13 L50 22", red: true, act: "fly" },
     { d: "M30 10 a10 10 0 1 1 -0.1 0 M30 2 v6 M30 32 v6 M12 20 h6 M42 20 h6 M17 8 l4 4 M39 28 l4 4 M43 8 l-4 4 M21 28 l-4 4", red: false, act: "dark" },
     { d: "M10 22 C 10 8, 28 8, 30 18 C 32 8, 50 8, 50 22 C 50 32, 30 40, 30 40 C 30 40, 10 32, 10 22 Z", red: true, act: "hi" }
   ];
-  var ACT_LABEL = { stars: "Make it rain stars", fly: "Send the arrow through the doors", hi: "Make the bots say hi", dark: "Switch to dark mode" };
+  var ACT_LABEL = { stars: "Make it rain stars", fly: "Send the arrow through the doors", hi: "Make the bots say hi", dark: "Switch to dark mode", chart: "Draw the growth line", tick: "Tick everything off", bulb: "Lights out" };
+  var PRI = ["dark", "stars", "hi", "fly", "chart", "tick", "bulb"];
+  function byPri(a, b) { return PRI.indexOf(a.act) - PRI.indexOf(b.act); }
   var SUN = DOODLES[5].d, MOON = "M35 7 A14 14 0 1 0 47 27 A11 11 0 0 1 35 7 Z M51 5 v6 M48 8 h6 M12 28 v4 M10 30 h4";
 
   /* The writers. Android robot: Google, CC BY 3.0. The other two are original drawings. */
@@ -170,7 +172,7 @@
     // doodles fill some of the remaining gaps
     var dw = Math.round(fs * 2.4), dh = Math.round(dw * 0.66);
     // the clickable doodles claim their spots first; on a cramped page they may squeeze into a tighter gap
-    DOODLES.filter(function (d) { return d.act; }).concat(DOODLES.filter(function (d) { return !d.act; })).forEach(function (dd) {
+    DOODLES.filter(function (d) { return d.act; }).sort(byPri).concat(DOODLES.filter(function (d) { return !d.act; })).forEach(function (dd) {
       var list = spots();
       for (var s = 0; s < list.length; s++) {
         var sp = list[s];
@@ -184,7 +186,7 @@
     // a clickable doodle that found no gap goes in the notebook margin, left of the red line
     var mBase = xMin - 62, mW = Math.min(dw, W < 500 ? 34 : 42), mH = Math.round(mW * 0.66), mUsed = [];
     var mBlocks = Array.prototype.map.call(document.querySelectorAll(".doorbox, .bot, .ask, .note"), function (el) { var b = rel(el); return { l: b.l - 4, r: b.r + 4, t: b.t - 4, b: b.b + 4 }; });
-    DOODLES.filter(function (d) { return d.act && !placed.some(function (p) { return p.doodle === d; }); }).forEach(function (dd) {
+    DOODLES.filter(function (d) { return d.act && !placed.some(function (p) { return p.doodle === d; }); }).sort(byPri).forEach(function (dd) {
       var order = rows.map(function (_, i) { return i; });
       for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
       for (var side = 0; side < 2; side++) {          // left margin first, then the right edge
@@ -522,7 +524,89 @@
     };
   }
 
-  var ACTS = { dark: setTheme, stars: starfall, hi: sayHi, fly: fly };
+  // chart: a growth line draws itself across the page, 5% -> 100%
+  var chartBusy = false;
+  function growth(btn) {
+    if (!reduce) $("svg", btn).animate([{ transform: "scale(1)" }, { transform: "scale(1.2) translateY(-3px)", offset: .4 }, { transform: "scale(1)" }], { duration: 400, easing: EASE_OUT });
+    if (chartBusy) return; chartBusy = true;
+    var W = page.clientWidth, H = page.clientHeight;
+    var pts = [[.06, .86], [.2, .74], [.28, .79], [.42, .6], [.5, .66], [.63, .44], [.71, .5], [.84, .26], [.94, .12]].map(function (p) { return [p[0] * W, p[1] * H]; });
+    var e = pts[pts.length - 1], pr = pts[pts.length - 2], ang = Math.atan2(e[1] - pr[1], e[0] - pr[0]);
+    function head(a) { return (e[0] - 24 * Math.cos(ang + a)).toFixed(0) + " " + (e[1] - 24 * Math.sin(ang + a)).toFixed(0); }
+    var wrap = document.createElement("div"); wrap.className = "trend";
+    wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' +
+      '<path class="trend__line" d="M' + pts.map(function (p) { return p[0].toFixed(0) + " " + p[1].toFixed(0); }).join(" L") + '"/>' +
+      '<path class="trend__head" d="M' + head(.5) + ' L' + e[0].toFixed(0) + ' ' + e[1].toFixed(0) + ' L' + head(-.5) + '"/>' +
+      '<text x="' + pts[0][0].toFixed(0) + '" y="' + (pts[0][1] + 34).toFixed(0) + '">5%</text>' +
+      '<text class="big" x="' + (e[0] - 12).toFixed(0) + '" y="' + (e[1] + 52).toFixed(0) + '" text-anchor="end">100%!</text></svg>';
+    fx.appendChild(wrap);
+    var line = $(".trend__line", wrap), len = line.getTotalLength(), hd = $(".trend__head", wrap), tx = wrap.querySelectorAll("text");
+    var draw = reduce ? 0 : 1500;
+    line.style.strokeDasharray = len + "px";
+    line.animate([{ strokeDashoffset: len + "px" }, { strokeDashoffset: "0px" }], { duration: draw || 1, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" });
+    tx[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "both" });
+    hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: draw, fill: "both" });
+    tx[1].animate([{ opacity: 0, transform: "scale(.6) rotate(-12deg)" }, { opacity: 1, transform: "scale(1.15) rotate(-6deg)", offset: .6 }, { opacity: 1, transform: "scale(1) rotate(-6deg)" }],
+      { duration: reduce ? 150 : 450, delay: draw, easing: EASE_OUT, fill: "both" });
+    setTimeout(function () {
+      wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).onfinish = function () { wrap.remove(); chartBusy = false; };
+    }, draw + 1900);
+  }
+
+  // checklist: every handwritten line gets ticked off, then a stamp
+  var tickBusy = false;
+  function tickAll(btn) {
+    if (!reduce) $("svg", btn).animate([{ transform: "rotate(0)" }, { transform: "rotate(-10deg) scale(1.15)", offset: .3 }, { transform: "rotate(8deg)", offset: .6 }, { transform: "rotate(0)" }], { duration: 450, easing: EASE_OUT });
+    if (tickBusy) return; tickBusy = true;
+    var lines = placed.filter(function (p) { return !p.doodle && !p.note && p.el && p.el.classList.contains("is-done"); })
+      .map(function (p) { return { p: p, r: rel(p.el) }; }).sort(function (a, b) { return a.r.t - b.r.t || a.r.l - b.r.l; });
+    var marks = [], step = reduce ? 0 : 70;
+    lines.forEach(function (o, i) {
+      var m = document.createElement("span"); m.className = "tick";
+      m.style.left = Math.max(2, o.r.l - 26).toFixed(1) + "px"; m.style.top = ((o.r.t + o.r.b) / 2 - 11).toFixed(1) + "px";
+      m.innerHTML = '<svg viewBox="0 0 24 20" width="22" height="18"><path d="M3 11 L9 17 L21 3"/></svg>';
+      fx.appendChild(m); marks.push(m);
+      $("path", m).animate([{ strokeDashoffset: "30px" }, { strokeDashoffset: "0px" }], { duration: reduce ? 1 : 260, delay: i * step, easing: EASE_OUT, fill: "both" });
+    });
+    var st = document.createElement("span"), a = rel($(".ask")), t0 = lines.length * step + (reduce ? 0 : 250);
+    st.className = "stamp"; st.textContent = "ALL DONE ✓";
+    st.style.left = ((a.l + a.r) / 2).toFixed(1) + "px"; st.style.top = (a.t - 8).toFixed(1) + "px";
+    fx.appendChild(st); marks.push(st);
+    st.animate([{ opacity: 0, transform: "translate(-50%,-100%) scale(1.7) rotate(-14deg)" }, { opacity: 1, transform: "translate(-50%,-100%) scale(1) rotate(-7deg)" }],
+      { duration: reduce ? 150 : 300, delay: t0, easing: EASE_OUT, fill: "both" });
+    setTimeout(function () {
+      marks.forEach(function (m) { m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" }).onfinish = function () { m.remove(); }; });
+      setTimeout(function () { tickBusy = false; }, 400);
+    }, t0 + 1900);
+  }
+
+  // bulb: lights out, your cursor (or finger) is the torch; tap anywhere to switch the lights back on
+  var torch = null, torchOff = null;
+  function lightsOut(btn) {
+    if (torch) { torchOff(); return; }
+    var r = btn.getBoundingClientRect(), tm;
+    torch = document.createElement("div"); torch.className = "torch"; torch.setAttribute("aria-hidden", "true");
+    torch.innerHTML = '<span class="torch__hint">lights out! move around · tap to switch them on</span>';
+    function at(x, y) { torch.style.setProperty("--tx", x.toFixed(0) + "px"); torch.style.setProperty("--ty", y.toFixed(0) + "px"); }
+    function move(e) { var p = e.touches ? e.touches[0] : e; if (p) at(p.clientX, p.clientY); }
+    function tap(e) { e.preventDefault(); e.stopPropagation(); torchOff(); }
+    function key(e) { if (e.key === "Escape") torchOff(); }
+    at(r.left + r.width / 2, r.top + r.height / 2);
+    document.body.appendChild(torch); btn.classList.add("is-lit");
+    torch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 350, easing: EASE_OUT, fill: "forwards" });
+    addEventListener("pointermove", move, { passive: true }); addEventListener("touchmove", move, { passive: true }); addEventListener("keydown", key);
+    setTimeout(function () { document.addEventListener("click", tap, true); }, 0);
+    tm = setTimeout(function () { torchOff(); }, 12000);
+    torchOff = function () {
+      if (!torch) return;
+      var t = torch; torch = null; clearTimeout(tm); btn.classList.remove("is-lit");
+      removeEventListener("pointermove", move); removeEventListener("touchmove", move); removeEventListener("keydown", key);
+      document.removeEventListener("click", tap, true);
+      t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 300, easing: EASE_OUT, fill: "forwards" }).onfinish = function () { t.remove(); };
+    };
+  }
+
+  var ACTS = { dark: setTheme, stars: starfall, hi: sayHi, fly: fly, chart: growth, tick: tickAll, bulb: lightsOut };
   canvas.addEventListener("click", function (e) {
     var b = e.target.closest("[data-act]");
     if (b && ACTS[b.getAttribute("data-act")]) ACTS[b.getAttribute("data-act")](b);
