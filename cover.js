@@ -337,7 +337,7 @@
     "This whole site was built with Claude",
     "Reviewed 1,100+ bank guarantees as an intern",
     "BBA in Banking & Insurance, CGPA 8.89",
-    "PR Cell + Intuito Digital Club at NMIMS",
+    "Intuito Digital Club at NMIMS",
     "Bengaluru-based, open to automation projects",
     "Named Tr[AI]lblazer of the Year 2026",
     "I love reading",
