@@ -16,53 +16,126 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://racheetdhameja03-dev.github.io/portfolio/assets/og.jpg">
 <link rel="canonical" href="https://racheetdhameja03-dev.github.io/portfolio/short/">
-<meta name="theme-color" content="#0A0A12">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0A12'/%3E%3Ctext x='9' y='43' font-family='Arial' font-weight='900' font-size='28' fill='%23ECECF2'%3ERD%3C/text%3E%3Crect x='50' y='37' width='7' height='7' fill='%23E8323F'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121212'/%3E%3Ctext x='9' y='43' font-family='Arial' font-weight='900' font-size='28' fill='%23ECEBE8'%3ERD%3C/text%3E%3Crect x='50' y='37' width='7' height='7' fill='%23E8323F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap">
-<link rel="stylesheet" href="short.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="short.css?v=10">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
 </head>
 <body>
 <a class="skip" href="#record">Skip to the text version</a>
 
-<header class="top">
+<nav class="top" aria-label="Site">
   <a class="mark" href="../" aria-label="Back to the cover page">RD<i class="sq"></i></a>
-  <span class="top__tag">The 1-minute version</span>
-  <a class="top__in" href="https://www.linkedin.com/in/racheet-dhameja-704676246/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  <a class="top__full" href="../detailed/">Full portfolio <span aria-hidden="true">→</span></a>
+  <span class="top__r">
+    <a href="https://www.linkedin.com/in/racheet-dhameja-704676246/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../detailed/">Full portfolio →</a>
+  </span>
+</nav>
+
+<!-- 1 · Hero: the globe of work tiles, with the sentence typed over it -->
+<header class="poster hero">
+  <div class="scene" data-globe aria-hidden="true"></div>
+  <div class="intro">
+    <h1 id="heroLine">Racheet is a <span class="nowrap">Bengaluru-based</span> automation builder, currently an MBA candidate at NMIMS.</h1>
+  </div>
+  <p class="hero__hint micro" aria-hidden="true">Drag to spin · tap a tile</p>
 </header>
 
-<!-- One pinned stage for the whole page: giant outlined background text (Belen Jones),
-     the cube on the left turning one face per scroll, and that step's content on the right. -->
-<h1 class="sr-h1">Racheet Dhameja: the 1-minute portfolio</h1>
-<main class="show" id="show">
-  <div class="pin">
-    <ol class="bgtext" id="bgtext" aria-hidden="true"></ol>
-    <div class="left" aria-hidden="true">
-      <div class="cubewrap">
-        <div class="cube" id="cube"><div class="face" data-f="0"></div><div class="face" data-f="1"></div><div class="face" data-f="2"></div><div class="face" data-f="3"></div><div class="cside cside--l"></div><div class="cside cside--r"></div></div>
-      </div>
-      <div class="writers" id="writers"><span>✳ Claude</span><span>◎ ChatGPT</span><span>✦ Gemini</span></div>
+<!-- 2 · The cube: one face per scroll, that step's words beside it -->
+<section class="cubesec" aria-labelledby="cubeHead">
+  <div class="poster head-only">
+    <div class="head">
+      <h2 class="display" id="cubeHead">In one minute</h2>
+      <span class="micro">Scroll to turn the cube</span>
     </div>
-    <div class="right"><div class="panel" id="panel" aria-live="polite"></div></div>
-    <nav class="steps" id="steps" aria-label="Jump to a step"></nav>
-    <div class="hud" aria-hidden="true"><span id="hudNo">01</span> / <span id="hudAll">11</span> — <span id="hudName">INTRO</span><span class="hud__bar"><i id="hudBar"></i></span></div>
-    <div class="cue" id="cue" aria-hidden="true"><span>Scroll to turn the cube</span><i></i></div>
   </div>
-</main>
+  <main class="show" id="show">
+    <div class="pin">
+      <div class="left" aria-hidden="true">
+        <div class="cubewrap">
+          <div class="cube" id="cube"><div class="face" data-f="0"></div><div class="face" data-f="1"></div><div class="face" data-f="2"></div><div class="face" data-f="3"></div><div class="cside cside--l"></div><div class="cside cside--r"></div></div>
+        </div>
+        <div class="writers" id="writers"><span>✳ Claude</span><span>◎ ChatGPT</span><span>✦ Gemini</span></div>
+      </div>
+      <div class="right"><div class="panel" id="panel" aria-live="polite"></div></div>
+      <nav class="steps" id="steps" aria-label="Jump to a step"></nav>
+      <div class="hud" aria-hidden="true"><span id="hudNo">01</span> / <span id="hudAll">11</span> — <span id="hudName">Intro</span><span class="hud__bar"><i id="hudBar"></i></span></div>
+    </div>
+  </main>
+</section>
 
 <!-- The same content as plain text: for screen readers, search engines and reduced motion. -->
 <section class="record" id="record" aria-label="Racheet Dhameja in one minute">
   <ol id="recordList"></ol>
-  <p class="record__end"><a href="mailto:racheetdhameja03@gmail.com">racheetdhameja03@gmail.com</a> · <a href="https://www.linkedin.com/in/racheet-dhameja-704676246/">LinkedIn</a> · <a href="../detailed/">Full portfolio</a> · <a href="../">Back to the cover</a></p>
 </section>
 
-<footer class="foot">
-  <a href="../">← Back to the cover</a>
-  <span>© 2026 Racheet Dhameja · Bengaluru · Cvent is named only as a former employer; this site isn't affiliated with or endorsed by Cvent.</span>
+<!-- 3 · Work -->
+<section class="poster exp" id="work">
+  <div class="head"><h2 class="display">Work</h2></div>
+  <ul class="exp-list">
+    <li><span class="co">NMIMS Bengaluru</span><span class="micro r">MBA candidate · Class Representative<br><span class="when">2026 — Now</span></span></li>
+    <li><span class="co">Cvent India</span><span class="micro r">Contracts Management – Finance Associate<br><span class="when">2024 — 2026</span></span></li>
+    <li><span class="co">Cvent India</span><span class="micro r">Contract Management Intern<br><span class="when">2024</span></span></li>
+    <li><span class="co">Internshala</span><span class="micro r">Student Counselling &amp; Support Intern<br><span class="when">2024</span></span></li>
+    <li><span class="co">NHPC Limited</span><span class="micro r">Financial Analyst Intern<br><span class="when">2023</span></span></li>
+  </ul>
+</section>
+
+<!-- 4 · Recognition -->
+<section class="poster side" id="recognition">
+  <div class="head"><h2 class="display">Recognition</h2></div>
+  <ul class="rows">
+    <li><div class="row">
+      <span class="display name"><img class="app-icon" src="../assets/award-stage.jpg" alt="" width="56" height="56" loading="lazy">Tr[AI]lblazer of the Year</span>
+      <span class="info"><span class="micro">Cvent India · 8 Feb 2026</span>Company-wide award for AI adoption across India.</span>
+    </div></li>
+    <li><div class="row">
+      <span class="display name"><span class="app-icon glyph">✳</span>AI Maven for Finance</span>
+      <span class="info"><span class="micro">Cvent · 2025 — 2026</span>Co-led agent-building training. Around 150 people trained or supported (estimate).</span>
+    </div></li>
+    <li><div class="row">
+      <span class="display name"><span class="app-icon glyph">✓</span>Problem Solver</span>
+      <span class="info"><span class="micro">Cvent · 2025</span>Two consecutive Problem Solver awards (as listed on my CV).</span>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 5 · The builds as a strip -->
+<section class="poster photos" id="builds">
+  <div class="head"><h2 class="display">Selected builds</h2></div>
+  <div class="carousel">
+    <button class="arrow-btn prev" type="button" data-dir="-1" aria-label="Previous builds" disabled>←</button>
+    <button class="arrow-btn next" type="button" data-dir="1" aria-label="Next builds">→</button>
+    <div class="track" id="track" tabindex="0" aria-label="Builds, scroll sideways"></div>
+  </div>
+</section>
+
+<!-- 6 · Say hello -->
+<footer class="poster contact" id="contact">
+  <div class="photo" aria-hidden="true"><img src="../assets/racheet-polo.webp" alt="" loading="lazy"></div>
+  <h2 class="display hello">Say hello</h2>
+  <div class="links">
+    <a href="mailto:racheetdhameja03@gmail.com?subject=A%20process%20worth%20automating">Email</a>
+    <a href="https://www.linkedin.com/in/racheet-dhameja-704676246/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../detailed/">Full portfolio</a>
+  </div>
+  <div class="corners micro">
+    <span>© 2026 Racheet Dhameja · Bengaluru</span>
+    <span class="r">Cvent is named only as a former employer; this site isn't affiliated with or endorsed by Cvent.</span>
+  </div>
 </footer>
 
-<script src="short.js?v=6" defer></script>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="backdrop"></div>
+  <figure><img alt=""><figcaption class="cap micro"></figcaption></figure>
+</div>
+
+<script src="tiles.js?v=1" defer></script>
+<script src="short.js?v=10" defer></script>
+<script type="module" src="globe.js?v=1"></script>
 </body>
 </html>
